@@ -1,6 +1,6 @@
-# Robust EEG Sleep Staging with AttnSleep
+# Evaluating and Improving the Robustness of AttnSleep under Simulated EEG Noise
 
-**Hong Kong Metropolitan University · COMP 4330SEF · Group 7**
+**COMP 4330SEF · Group 7**
 
 A comparison of EEG denoising and noise-augmented training for automatic sleep staging.
 
@@ -17,8 +17,6 @@ We evaluated the methods on the same test segments under nine simulated noise co
 - **Noise-augmented training gave the highest average score on noisy EEG.** Mean noisy Macro-F1 rose from 58.14% for the baseline to 73.37% for noise augmentation. This was a gain of **15.22 percentage points**, with a **0.84-point drop** on clean EEG. Differences were calculated from the unrounded scores.
 - **The denoising autoencoder performed best when the classifier stayed frozen.** It reached **69.89%** mean noisy Macro-F1, ahead of wavelet denoising (62.93%) and band-pass filtering (55.98%).
 - **Waveform recovery and sleep staging sometimes favored different methods.** Under medium Gaussian noise, the autoencoder had a lower reconstruction error than wavelet denoising (5.96 vs. 6.76 µV), but wavelet denoising gave the higher staging Macro-F1 (68.18% vs. 65.50%).
-
-![Clean and mean noisy Macro-F1 across the five methods](figures/images/clean_vs_noisy_macro_f1.png)
 
 ## Experimental Design
 
@@ -98,8 +96,7 @@ Each cell shows the change in Macro-F1 relative to E2 under the same noise condi
 
 Choose a test segment and a noise condition to see how the waveform and predicted sleep stage change. You can overlay the clean signal and compare all six experiment paths on the same segment. The demo includes its own samples and models.
 
-<details>
-<summary><strong>Run the demo on your computer</strong></summary>
+### Run the demo on your computer
 
 Download or clone the whole repository. From the repository root, start the local server with Python 3.9 or later:
 
@@ -109,14 +106,11 @@ python demo/serve.py
 
 Open `http://127.0.0.1:8766/` in a modern browser. Windows users can also double-click `demo/start_demo.bat`. [Demo controls and local setup](demo/README.md)
 
-</details>
-
 ## Reproduction
 
 Use the individual guides in [Experimental Design](#experimental-design) to run E1–E6. The shared setup and figure commands are below.
 
-<details>
-<summary><strong>Set up the environment and prepare the data</strong></summary>
+### Set up the environment and prepare the data
 
 For the Ubuntu experiments, we used Python 3.10.12 on Ubuntu 22.04.5 under WSL, with PyTorch 2.6.0 and CUDA 12.4. The [E4 guide](docs/E4_wavelet.md) also documents the Windows CPU environment used for the original wavelet experiment. The dependency list records our working environment. A fresh installation of the full list still needs independent verification.
 
@@ -139,10 +133,7 @@ If you downloaded a ZIP and are running E5’s baseline verification, point it t
 export E2_REFERENCE_CSV=results/E2_noisy_baseline/predictions_with_ids.csv
 ```
 
-</details>
-
-<details>
-<summary><strong>Recreate the figures</strong></summary>
+### Recreate the figures
 
 From the repository root, use Python 3.10 and a fresh output directory. The first command sequence generates five charts directly from the saved scores.
 
@@ -159,10 +150,7 @@ python figures/make_figures.py --out results/local/report-figures-with-eeg --dat
 
 The output contains the PNG images and CSV tables. The six-figure run also saves the waveform’s sample ID and noise settings.
 
-</details>
-
-<details>
-<summary><strong>Build a comparison table from the saved results</strong></summary>
+### Build a comparison table from the saved results
 
 This command reads the archived fold scores and writes `overall.csv` and `paired_vs_e2.csv` to a fresh output directory.
 
@@ -171,8 +159,6 @@ python experiments/support/comparison/summarize_all_experiments.py --e3 results/
 ```
 
 For E3, the table uses the passband selected for each fold from its validation scores. The clean baseline uses the E1 CPU recheck that matches E2 Clean. [E3 selection record](results/E3_bandpass/comparison/) · [E1 reproduction record](docs/checks/reproduction/e1_comparison.json)
-
-</details>
 
 ## Team and Acknowledgements
 
