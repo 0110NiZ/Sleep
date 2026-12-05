@@ -4,7 +4,7 @@ Train AttnSleep on clean EEG to establish the reference classifier reused in E2â
 
 ## Inputs
 
-Use the 39 preprocessed recordings in `data/processed/sleep-edf-20/` and the [five subject splits](../configs/fivefold_subject_splits.json). Follow the [shared setup](README.md) for the GPU training environment.
+Use the 39 preprocessed recordings in `data/processed/sleep-edf-20/` and the [five subject splits](../configs/fivefold_subject_splits.json). Follow the [shared setup](../README.md#reproduction) for the GPU training environment.
 
 ## Run from the repository root
 

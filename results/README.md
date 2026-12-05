@@ -11,4 +11,4 @@ These are the scores from the original five-fold experiment runs. Start with the
 | E5 · Denoising autoencoder | [Test scores](E5_dae/test_per_fold.csv) |
 | E6 · Noise augmentation | [Test scores](E6_noise_augmentation/test_per_fold.csv) |
 
-The [presentation tables](../figures/tables/) contain the values plotted in the slides. The [figure guide](../figures/README.md) explains how the conditions and folds were averaged. Original manifests record paths at the time of each run. The [run guides](../docs/README.md) link to the current code and inputs.
+The [presentation tables](../figures/tables/) contain the values plotted in the slides. The [overall performance table](../README.md#overall-performance) explains how the conditions and folds were averaged. Original manifests record paths at the time of each run. The [experiment guides](../README.md#experimental-design) link to the current code and inputs.

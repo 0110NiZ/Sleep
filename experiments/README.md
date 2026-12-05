@@ -17,4 +17,4 @@ Each experiment has a matching folder in [results](../results/). Open the code t
 - [Noise and paths](support/shared/) contains the shared noise generator, waveform preview and local data paths. E3–E6 also reuse the evaluation functions in the [E2 evaluator](E2_noisy_baseline/run_e2_evaluation.py).
 - [Method comparisons](support/comparison/) summarizes the experiment scores and produces the additional comparison plots.
 
-The [PPT figure guide](../figures/README.md) links each slide to its image, plotting script and input data. The [browser demo](../demo/README.md) compares all six methods on the same test segment.
+The [figure index](../README.md#figures-and-data) links each chart to its image, plotting script and input data. The [browser demo](../demo/README.md) compares all six methods on the same test segment.

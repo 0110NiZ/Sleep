@@ -8,4 +8,4 @@
 | Which E2 scores were used in the E4 comparison? | The original copy and the current [50-row E2 table](../../results/E2_noisy_baseline/e2_per_fold.csv) had identical bytes. The [recorded SHA-256](reproduction/E2_reference.sha256) lets the comparison scripts check that table directly. |
 | Were E6's epoch records, weights and predictions checked? | [Validation and package checks](integration_20261110/) |
 
-Original audit files use the paths from their recorded revision. The [run guides](../README.md) give the current commands. The [figure guide](../../figures/README.md) links each PPT figure to its code and data.
+Original audit files use the paths from their recorded revision. The [experiment guides](../../README.md#experimental-design) give the current commands. The [figure index](../../README.md#figures-and-data) links each chart to its code and data.

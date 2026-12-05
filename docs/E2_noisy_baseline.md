@@ -4,7 +4,7 @@ Test how much input noise changes the prediction of the same frozen E1 classifie
 
 ## Inputs
 
-Use the 39 preprocessed recordings and the five E1 checkpoints from the [shared setup](README.md). The [noise generator](../experiments/support/shared/noise_conditions.py) uses seed 123 and the recording name and epoch index to reproduce each sample's noise.
+Use the 39 preprocessed recordings and the five E1 checkpoints from the [shared setup](../README.md#reproduction). The [noise generator](../experiments/support/shared/noise_conditions.py) uses seed 123 and the recording name and epoch index to reproduce each sample's noise.
 
 | Noise | Low / medium / high | Shape |
 | --- | --- | --- |
