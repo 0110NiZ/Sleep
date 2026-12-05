@@ -8,9 +8,9 @@ A comparison of EEG denoising and noise-augmented training for automatic sleep s
 
 ## Overview
 
-How well can a sleep-staging model recognize sleep stages when the EEG gets noisy? We tested AttnSleep on single-channel EEG from Sleep-EDF-20 and compared two approaches. The first cleans the signal before passing it to the original classifier. The second trains a new classifier on both clean and noisy EEG.
+AttnSleep identifies sleep stages from patterns in single-channel EEG. Noise in overnight recordings can obscure these patterns and cause the model to misclassify a sleep stage. We used recordings from 20 participants in Sleep-EDF-20 to measure how Gaussian noise, baseline drift and short bursts of interference affected the original model.
 
-We evaluated the methods on the same test segments under nine simulated noise conditions. We also tested each method on clean EEG to see whether improving performance under noise came at a cost.
+We kept the original classifier fixed while testing band-pass filtering, wavelet denoising and a denoising autoencoder. We also trained a separate AttnSleep model on a mix of clean and noisy EEG. We compared all approaches using Macro-F1 on the same test segments, both without added noise and under nine simulated noise conditions.
 
 ## Key Findings
 
