@@ -49,7 +49,7 @@ def main():
   rows=[tables[m][f,'Gaussian_Medium'] for f in range(5)]
   comparison.append(dict(method=m,condition='Gaussian_Medium',rmse_mean_uv=statistics.mean(float(r['rmse_denoised_uv']) for r in rows),macro_f1_mean=statistics.mean(float(r['macro_f1_pct']) for r in rows)))
  out.mkdir(parents=True);writecsv(out/'clean_noisy_summary.csv',overall);writecsv(out/'clean_noisy_per_fold.csv',folds);writecsv(out/'reconstruction_classification_gaussian_medium.csv',comparison)
- plt.rcParams.update({'font.family':'DejaVu Sans','font.size':11,'svg.fonttype':'none','figure.facecolor':'white','axes.facecolor':'white'})
+ plt.rcParams.update({'font.family':'DejaVu Sans','font.size':11,'figure.facecolor':'white','axes.facecolor':'white'})
  c=np.array([r['clean_mean'] for r in overall]);n=np.array([r['noisy_mean'] for r in overall])
  green='#C2E5CF'
  # Match the model colors in the presentation's all-method noisy comparison.
@@ -65,11 +65,10 @@ def main():
  for side in ['top','right']:ax.spines[side].set_visible(False)
  for side in ['left','bottom']:ax.spines[side].set_color('#B7BEC4')
  fig.tight_layout(pad=1.8)
- for ext in ['png','svg','pdf']:fig.savefig(out/f'clean_E1_vs_E6_macro_f1.{ext}',dpi=300,facecolor='white')
+ fig.savefig(out/'clean_E1_vs_E6_macro_f1.png',dpi=300,facecolor='white')
  plt.close(fig)
- # Keep new text artifacts free of generated trailing whitespace.
- for name in ['clean_E1_E6_summary.csv','clean_E1_vs_E6_macro_f1.svg']:
-  f=out/name;f.write_text('\n'.join(line.rstrip() for line in f.read_text().splitlines())+'\n',encoding='utf-8')
+ summary_file = out/'clean_E1_E6_summary.csv'
+ summary_file.write_text('\n'.join(line.rstrip() for line in summary_file.read_text().splitlines())+'\n', encoding='utf-8')
  fig,axes=plt.subplots(1,2,figsize=(9,4.5))
  for ax,key,label,limit in [(axes[0],'rmse_mean_uv','RMSE (µV)',8),(axes[1],'macro_f1_mean','Macro-F1 (%)',80)]:
   vals=[r[key] for r in comparison]
@@ -77,7 +76,7 @@ def main():
   ax.set_ylabel(label);ax.set_ylim(0,limit);ax.bar_label(bars,fmt='%.2f',padding=4)
  fig.suptitle('Gaussian Medium',fontsize=12)
  fig.tight_layout()
- for ext in ['png','svg','pdf']:fig.savefig(out/f'reconstruction_vs_classification_gaussian_medium.{ext}',dpi=300,facecolor='white')
+ fig.savefig(out/'reconstruction_vs_classification_gaussian_medium.png',dpi=300,facecolor='white')
  plt.close(fig)
  rmse_diff=comparison[0]['rmse_mean_uv']-comparison[1]['rmse_mean_uv'];f1_diff=comparison[0]['macro_f1_mean']-comparison[1]['macro_f1_mean']
  inputs=list(SOURCES.values())+['docs/checks/reproduction/E2_reference.sha256','configs/noise_conditions_v2.json']
@@ -92,7 +91,7 @@ Generated from formal archived test CSVs, not rounded PPT labels. No training or
 - Clean comparison: E1 clean reference and E6 clean Macro-F1 only (75.08% and 74.24%). The E6 minus clean-baseline difference from unrounded means is -0.8431417448038587 percentage points, displayed as -0.84 pp. Clean means no additional synthetic noise. Clean values average the five clean fold scores. Full E2–E6 clean/noisy tables remain available for analysis. For their noisy mean, average nine conditions within each fold, then average five folds. CSV SD is sample SD over five fold values. E3 uses validation-selected per-fold filters.
 - Reconstruction/classification comparison: Gaussian_Medium only. Average per-fold reported RMSE and Macro-F1 for E4 and E5. Both methods use corresponding frozen E1 classifiers. The reported RMSE is averaged from archived fold metrics, not recomputed from pooled waveforms.
 - `clean_noisy_per_fold.csv` supports later paired descriptive analysis. No statistical significance is implied and folds are not independent repetitions.
-- PNG: 300 dpi for slides. SVG/PDF: vector outputs. SVG retains text. These are figure files; they do not contain PowerPoint chart workbooks. Source CSV and plotting script support regeneration.
+- Both plots are saved as 300 dpi PNG files. The plotting script reads the archived scores.
 - Differences use unrounded source values; subtraction of displayed two-decimal labels can differ by 0.01 pp.
 - `provenance.json` records input hashes and source commit. Its paths refer to the input files at that recorded revision.
 
@@ -108,7 +107,7 @@ Generated from formal archived test CSVs, not rounded PPT labels. No training or
 | `reconstruction_classification_gaussian_medium.csv` | Values plotted in the E4/E5 comparison |
 | `provenance.json` | Formal input hashes, source commit and full-precision differences |
 
-Each chart also has SVG and PDF vector versions. Labels show two decimals; source CSVs retain full precision. In the first figure coral means E1 and pale blue means E6; in the second yellow means E4 and green means E5. RMSE is lower-is-better, Macro-F1 higher-is-better. Both charts show descriptive means without uncertainty bars; sample SDs for the overall comparison are retained in the summary CSV. Gaussian Medium is one illustrative condition, not a conclusion about every condition.
+The charts show two decimal places. The CSV files keep the full values. In the first figure coral means E1 and pale blue means E6; in the second yellow means E4 and green means E5. RMSE is lower-is-better, Macro-F1 higher-is-better. Both charts show descriptive means without uncertainty bars; sample SDs for the overall comparison are retained in the summary CSV. Gaussian Medium is one illustrative condition, not a conclusion about every condition.
 
 From repository root in the Sleep environment:
 

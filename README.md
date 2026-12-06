@@ -86,7 +86,7 @@ Each cell shows how many percentage points a method gained or lost compared with
 | **Report Fig. 4.2** · Wavelet vs. DAE under medium Gaussian noise | [PNG](figures/images/E4_E5_rmse_vs_macro_f1.png) | [Python](figures/plots/E4_E5_rmse_vs_macro_f1.py) | [Reconstruction RMSE and staging Macro-F1](figures/tables/reconstruction_case.csv) |
 | F1 by sleep stage under noise | [PNG](figures/images/E2_E5_E6_f1_by_sleep_stage.png) | [Python](figures/plots/E2_E5_E6_f1_by_sleep_stage.py) | [Scores for Wake, N1, N2, N3 and REM](figures/tables/stage_f1.csv) |
 
-[Additional PDF and SVG figures](figures/additional/) · [Original fold-level results](results/)
+[Additional comparison figures](figures/additional/) · [Original fold-level results](results/)
 
 ### Presentation figures
 
@@ -95,8 +95,8 @@ These are the plots we used for the group presentation. The table above links to
 | Topic | Figures | Code and data |
 |---|---|---|
 | E2 baseline under noise | [Sensitivity plot](figures/images/e2_baseline_sensitivity.png) · EEG examples at [low](figures/images/eeg_noise_comparison_low.png), [medium](figures/images/eeg_noise_comparison_medium.png) and [high](figures/images/eeg_noise_comparison_high.png) noise | [Sensitivity script](figures/plots/e2_baseline_sensitivity.py) · [Fold scores](results/E2_noisy_baseline/e2_per_fold.csv) · [Waveform script](experiments/support/shared/visualize_noise.py) |
-| Slides 6–7 · Overall scores and gains over E2 | Mean scores [PNG](figures/images/mean_noisy_macro_f1.png) / [SVG](figures/images/mean_noisy_macro_f1.svg) · Gains by condition [PNG](figures/images/noise_condition_gains_presentation.png) / [SVG](figures/images/noise_condition_gains_presentation.svg) | [Plotting script](figures/plots/noisy_method_comparison.py) · [Overall scores](figures/tables/presentation/overall_nine_noisy.csv) · [Condition means](figures/tables/presentation/condition_fivefold_means.csv) |
-| Slide 10 · F1 by sleep stage | [PNG](figures/images/stage_f1_presentation.png) / [SVG](figures/images/stage_f1_presentation.svg) | [Plotting script](figures/plots/stage_f1_from_predictions.py) · [Stage means and SDs](figures/tables/presentation/stage_f1_values.csv) · [Scores by fold and condition](figures/tables/presentation/stage_f1_per_condition.csv) · [Prediction checks](figures/metadata/stage_f1_prediction_check.json) |
+| Slides 6–7 · Overall scores and gains over E2 | [Mean scores](figures/images/mean_noisy_macro_f1.png) · [Gains by condition](figures/images/noise_condition_gains_presentation.png) | [Plotting script](figures/plots/noisy_method_comparison.py) · [Overall scores](figures/tables/presentation/overall_nine_noisy.csv) · [Condition means](figures/tables/presentation/condition_fivefold_means.csv) |
+| Slide 10 · F1 by sleep stage | [PNG](figures/images/stage_f1_presentation.png) | [Plotting script](figures/plots/stage_f1_from_predictions.py) · [Stage means and SDs](figures/tables/presentation/stage_f1_values.csv) · [Scores by fold and condition](figures/tables/presentation/stage_f1_per_condition.csv) · [Prediction checks](figures/metadata/stage_f1_prediction_check.json) |
 
 The E2 sensitivity plot and slides 6–7 use saved scores. For slides 6–7, the presentation CSV rounds the E5 and E6 standard deviations to two decimals. Run the script with `--repo .` to calculate them from the fold results. The EEG examples need a preprocessed recording. To rebuild slide 10 from predictions, pass the folder of 50 original E6 prediction files with `--e6-dir`. The script reads the [E2](results/E2_noisy_baseline/e2_details.json) and [E5](results/E5_dae/) scores from this repository. [Original input hashes](figures/metadata/stage_f1_reference_sources.json)
 

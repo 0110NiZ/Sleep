@@ -54,8 +54,6 @@ plt.rcParams.update({
     'figure.facecolor': PAPER,
     'axes.facecolor': PANEL,
     'savefig.facecolor': PAPER,
-    'svg.fonttype': 'none',
-    'pdf.fonttype': 42,
     'axes.spines.top': False,
     'axes.spines.right': False,
 })

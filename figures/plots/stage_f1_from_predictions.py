@@ -127,7 +127,7 @@ def main():
     csvwrite(out/'stage_f1_per_condition.csv',condition_rows)
     fonts={f.name for f in font_manager.fontManager.ttflist}
     font=next((f for f in ['Calibri','Carlito','Arial','DejaVu Sans'] if f in fonts),'DejaVu Sans')
-    plt.rcParams.update({'font.family':font,'font.size':12,'svg.fonttype':'none','axes.unicode_minus':False})
+    plt.rcParams.update({'font.family':font,'font.size':12,'axes.unicode_minus':False})
     fig=plt.figure(figsize=(10.8,4.8),facecolor='white')
     ax=fig.add_axes([0.068,0.205,0.92,0.755],facecolor='white')
     x=np.arange(5);width=0.235
@@ -147,7 +147,6 @@ def main():
         fontsize=11,handlelength=.9,handleheight=.8,handletextpad=.5,columnspacing=1.4,borderaxespad=0)
     for t in legend.get_texts():t.set_color(TEXT)
     fig.savefig(out/'stage_f1_presentation.png',dpi=300,facecolor='white')
-    fig.savefig(out/'stage_f1_presentation.svg',facecolor='white')
     plt.close(fig)
     provenance.update(aggregation='Per-stage F1 from confusion matrices. Equal average of nine noisy '
         'conditions in each fold, then equal average of five folds. Clean excluded from the graph.',

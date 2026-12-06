@@ -7,7 +7,7 @@ Generated from formal archived test CSVs, not rounded PPT labels. No training or
 - Clean comparison: E1 clean reference and E6 clean Macro-F1 only (75.08% and 74.24%). The E6 minus clean-baseline difference from unrounded means is -0.8431417448038587 percentage points, displayed as -0.84 pp. Clean means no additional synthetic noise. Clean values average the five clean fold scores. Full E2–E6 clean/noisy tables remain available for analysis. For their noisy mean, average nine conditions within each fold, then average five folds. CSV SD is sample SD over five fold values. E3 uses validation-selected per-fold filters.
 - Reconstruction/classification comparison: Gaussian_Medium only. Average per-fold reported RMSE and Macro-F1 for E4 and E5. Both methods use corresponding frozen E1 classifiers. The reported RMSE is averaged from archived fold metrics, not recomputed from pooled waveforms.
 - `clean_noisy_per_fold.csv` supports later paired descriptive analysis. No statistical significance is implied and folds are not independent repetitions.
-- PNG: 300 dpi for slides. SVG/PDF: vector outputs. SVG retains text. These are figure files; they do not contain PowerPoint chart workbooks. Source CSV and plotting script support regeneration.
+- Both plots are saved as 300 dpi PNG files. The plotting script reads the archived scores.
 - Differences use unrounded source values; subtraction of displayed two-decimal labels can differ by 0.01 pp.
 - `provenance.json` records input hashes and source commit. Its paths refer to the input files at that recorded revision.
 
@@ -23,7 +23,7 @@ Generated from formal archived test CSVs, not rounded PPT labels. No training or
 | `reconstruction_classification_gaussian_medium.csv` | Values plotted in the E4/E5 comparison |
 | `provenance.json` | Formal input hashes, source commit and full-precision differences |
 
-Each chart also has SVG and PDF vector versions. Labels show two decimals; source CSVs retain full precision. In the first figure coral means E1 and pale blue means E6; in the second yellow means E4 and green means E5. RMSE is lower-is-better, Macro-F1 higher-is-better. Both charts show descriptive means without uncertainty bars; sample SDs for the overall comparison are retained in the summary CSV. Gaussian Medium is one illustrative condition, not a conclusion about every condition.
+The charts show two decimal places. The CSV files keep the full values. In the first figure coral means E1 and pale blue means E6; in the second yellow means E4 and green means E5. RMSE is lower-is-better, Macro-F1 higher-is-better. Both charts show descriptive means without uncertainty bars; sample SDs for the overall comparison are retained in the summary CSV. Gaussian Medium is one illustrative condition, not a conclusion about every condition.
 
 From repository root in the Sleep environment:
 

@@ -178,7 +178,6 @@ def draw_slide6(overall, output_dir: Path):
             ha='right', va='bottom', fontsize=10.5, color=MUTED)
 
     fig.savefig(output_dir / 'mean_noisy_macro_f1.png', dpi=300, facecolor=WHITE)
-    fig.savefig(output_dir / 'mean_noisy_macro_f1.svg', format='svg', facecolor=WHITE)
     plt.close(fig)
 
 
@@ -222,7 +221,6 @@ def draw_slide7(by_cond, output_dir: Path):
     fig.text(.95, .025, 'Positive  +  better than E2', ha='right', color='#687CA9', fontsize=10.6)
 
     fig.savefig(output_dir / 'noise_condition_gains_presentation.png', dpi=300, facecolor=WHITE)
-    fig.savefig(output_dir / 'noise_condition_gains_presentation.svg', format='svg', facecolor=WHITE)
     plt.close(fig)
 
 
