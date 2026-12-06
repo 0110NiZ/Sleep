@@ -75,22 +75,6 @@ For each fold, we averaged Macro-F1 across the nine noisy settings, giving each 
 
 Each cell shows how many percentage points a method gained or lost compared with E2 on the same noisy segments. Wavelet denoising gained **44.45 points** under strong Gaussian noise. Under strong baseline drift, it fell **0.71 points below E2**, while the DAE gained **50.18 points**. [Values behind the heatmap](figures/tables/condition_deltas.csv)
 
-## Figures and Data
-
-| Figure (PNG) | Plotting code | Data |
-|---|---|---|
-| **Report Fig. 4.1** · [Three types of noise on one N3 segment](results/E2_noisy_baseline/figures/eeg_noise_comparison_v2_high.png). Slides show the same segment at [low](figures/images/eeg_noise_comparison_low.png), [medium](figures/images/eeg_noise_comparison_medium.png) and [high](figures/images/eeg_noise_comparison_high.png) noise. | [Waveform plot](experiments/support/shared/visualize_noise.py) | [EEG recording](https://physionet.org/files/sleep-edfx/1.0.0/sleep-cassette/SC4001E0-PSG.edf) · [Stage labels](https://physionet.org/files/sleep-edfx/1.0.0/sleep-cassette/SC4001EC-Hypnogram.edf) · [Noise settings](configs/noise_conditions_v2.json) |
-| **Report Fig. 4.2** · [Wavelet vs. DAE under medium Gaussian noise](figures/images/E4_E5_rmse_vs_macro_f1.png) | [RMSE and Macro-F1](figures/plots/E4_E5_rmse_vs_macro_f1.py) | [Reconstruction and staging scores](figures/tables/reconstruction_case.csv) |
-| **Report Fig. 4.3** · [Clean and noisy Macro-F1 by method](figures/images/clean_vs_noisy_macro_f1.png) | [Clean vs. noisy](figures/plots/clean_vs_noisy_macro_f1.py) | [Five-fold means and SDs](figures/tables/overall_performance.csv) |
-| [Effect of noise strength on E2](figures/images/E2_noise_impact.png) | [Baseline scores](figures/plots/E2_noise_impact.py) | [Scores by condition](figures/tables/baseline_noise.csv) · [Clean reference](figures/tables/overall_performance.csv) |
-| **Presentation** · [E2 sensitivity by noise type](figures/images/e2_baseline_sensitivity.png) | [Sensitivity plot](figures/plots/e2_baseline_sensitivity.py) | [Fold scores](results/E2_noisy_baseline/e2_per_fold.csv) · [Five-fold summary](results/E2_noisy_baseline/e2_fivefold_summary.csv) |
-| **Slide 6** · [Mean noisy Macro-F1 by method](figures/images/mean_noisy_macro_f1.png) | [Method comparison](figures/plots/noisy_method_comparison.py) | [Nine-condition averages](figures/tables/presentation/overall_nine_noisy.csv) |
-| **Slide 7** · [Gains over E2 by noise condition](figures/images/noise_condition_gains_presentation.png) | [Method comparison](figures/plots/noisy_method_comparison.py) | [Condition means](figures/tables/presentation/condition_fivefold_means.csv) |
-| [Heatmap in Results](figures/images/gain_vs_E2_by_noise_condition.png) | [Gains over E2](figures/plots/gain_vs_E2_by_noise_condition.py) | [Differences by condition](figures/tables/condition_deltas.csv) |
-| [F1 by sleep stage under noise](figures/images/E2_E5_E6_f1_by_sleep_stage.png) | [Stage F1 from saved scores](figures/plots/E2_E5_E6_f1_by_sleep_stage.py) | [Scores by stage](figures/tables/stage_f1.csv) |
-| **Slide 10** · [F1 by sleep stage under noise](figures/images/stage_f1_presentation.png) | [Stage F1 from predictions](figures/plots/stage_f1_from_predictions.py) | [Stage means and SDs](figures/tables/presentation/stage_f1_values.csv) · [Fold and condition scores](figures/tables/presentation/stage_f1_per_condition.csv) |
-
-[Additional comparison figures](figures/additional/) · [Original fold-level results](results/) · [How to recreate the figures](#recreate-the-figures)
 
 ## Interactive Demo
 
