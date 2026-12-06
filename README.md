@@ -8,7 +8,7 @@
 
 AttnSleep uses patterns in single-channel EEG to tell sleep stages apart. Noise in an overnight recording can hide those patterns. For our course project, we added Gaussian noise, baseline drift and short bursts of interference to recordings from Sleep-EDF-20 and measured how the model’s predictions changed.
 
-We tried two ways to handle the noise. First, we cleaned the EEG before passing it to the original model. Then we trained a separate AttnSleep model on a mix of clean and noisy EEG. We tested every method on the same segments and compared their Macro-F1 scores on both clean and noisy inputs.
+We tried two ways to handle the noise. First, we cleaned the EEG before passing it to the clean-trained E1 classifier. Then we trained a separate AttnSleep model on a mix of clean and noisy EEG. We tested every method on the same segments and compared their Macro-F1 scores on both clean and noisy inputs.
 
 ## Key Findings
 
