@@ -138,7 +138,7 @@ python -m pip check
 
 - **EEG data.** Place the 39 preprocessed `.npz` recordings in `data/processed/sleep-edf-20/`. [Download and preprocessing code](experiments/support/data_prep/) · [Recording checks](docs/checks/)
 - **Model weights.** E2–E5 use the [E1 classifier weights](runs/clean_baseline_5fold/). The experiment guides use `Sleep_Baseline_5fold/`, with the checkpoint and matching config in each fold's folder. The five E5 autoencoders are saved as `best.pth` in `fold0` through `fold4` under [E5 results](results/E5_dae/).
-- **Files we share separately.** Ask the group for the full processed EEG, the original E6 checkpoints or the full prediction bundles. The fold-level scores and comparison tables are already in this repository.
+- **Files we share separately.** The full processed EEG and full prediction bundles can be obtained from the group. The five E6 checkpoints are available in the [E6 weights release](https://github.com/0110NiZ/Sleep/releases/tag/e6-weights-v1). Fold-level scores and comparison tables are already in this repository.
 
 If you downloaded a ZIP and are running E5’s baseline verification, point it to the archived E2 predictions:
 
