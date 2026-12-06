@@ -69,13 +69,6 @@ We scaled each burst using the standard deviation (σ) of its clean EEG segment.
 
 For each fold, we averaged Macro-F1 across the nine noisy settings, giving each setting equal weight. The table shows the five-fold mean ± sample standard deviation. E1 gives the clean baseline and E2 gives the noisy baseline. We calculated differences before rounding. [Full-precision comparison table](figures/tables/overall_performance.csv)
 
-### Performance across noise conditions
-
-![Change in Macro-F1 relative to E2 across nine noise conditions](figures/images/gain_vs_E2_by_noise_condition.png)
-
-Each cell shows how many percentage points a method gained or lost compared with E2 on the same noisy segments. Wavelet denoising gained **44.45 points** under strong Gaussian noise. Under strong baseline drift, it fell **0.71 points below E2**, while the DAE gained **50.18 points**. [Values behind the heatmap](figures/tables/condition_deltas.csv)
-
-
 ## Visualizations
 
 The project includes EEG waveform plots, noise comparisons, filter evaluations, confusion matrices, and classification performance charts.
@@ -121,7 +114,7 @@ python -m pip check
 ```
 
 - **EEG data.** Place the 39 preprocessed `.npz` recordings in `data/processed/sleep-edf-20/`. [Download and preprocessing code](experiments/support/data_prep/) · [Recording checks](docs/checks/)
-- **Model weights.** E2–E5 use the [E1 classifier weights](runs/clean_baseline_5fold/). Some experiment guides refer to `Sleep_Baseline_5fold/`; use the checkpoint and matching config from the corresponding fold in the linked directory. The five E5 autoencoders are saved as `best.pth` in `fold0` through `fold4` under [E5 results](results/E5_dae/).
+- **Model weights.** E2–E5 use the [E1 classifier weights](runs/clean_baseline_5fold/). For each fold `N` (0–4), the E1 weights are in `runs/clean_baseline_5fold/foldN_seed123/best_validation_macro_f1.pth` and the matching configuration is in `configs/clean_baseline_foldN.json`. The five E5 autoencoders are saved as `best.pth` in `fold0` through `fold4` under [E5 results](results/E5_dae/).
 - **Files we share separately.** The full processed EEG and full prediction bundles can be obtained from the group. The five E6 checkpoints are available in the [E6 weights release](https://github.com/0110NiZ/Sleep/releases/tag/e6-weights-v1). Fold-level scores and comparison tables are already in this repository.
 
 If you downloaded a ZIP and are running E5's baseline verification, point it to the archived E2 predictions:
