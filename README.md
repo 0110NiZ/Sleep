@@ -2,7 +2,7 @@
 
 **COMP 4330SEF · Group 7**
 
-[Live Demo](https://sleep-lab-7qq.pages.dev/) · [Experiment Code](experiments/) · [Results](#results) · [Figures and Data](#figures-and-data) · [Reproduction](#reproduction)
+[Live Demo](https://sleep-lab-7qq.pages.dev/) · [Experiment Code](experiments/) · [Results](#results) · [Visualizations](#visualizations) · [Reproduction](#reproduction)
 
 ## Overview
 
