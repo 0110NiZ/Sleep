@@ -88,6 +88,18 @@ Each cell shows how many percentage points a method gained or lost compared with
 
 [Additional PDF and SVG figures](figures/additional/) · [Original fold-level results](results/)
 
+### Presentation figures
+
+These are the plots we used for the group presentation. The table above links to the report versions.
+
+| Topic | Figures | Code and data |
+|---|---|---|
+| E2 baseline under noise | [Sensitivity plot](figures/images/e2_baseline_sensitivity.png) · EEG examples at [low](figures/images/eeg_noise_comparison_low.png), [medium](figures/images/eeg_noise_comparison_medium.png) and [high](figures/images/eeg_noise_comparison_high.png) noise | [Sensitivity script](figures/plots/e2_baseline_sensitivity.py) · [Fold scores](results/E2_noisy_baseline/e2_per_fold.csv) · [Waveform script](experiments/support/shared/visualize_noise.py) |
+| Slides 6–7 · Overall scores and gains over E2 | Mean scores [PNG](figures/images/mean_noisy_macro_f1.png) / [SVG](figures/images/mean_noisy_macro_f1.svg) · Gains by condition [PNG](figures/images/noise_condition_gains_presentation.png) / [SVG](figures/images/noise_condition_gains_presentation.svg) | [Plotting script](figures/plots/noisy_method_comparison.py) · [Overall scores](figures/tables/presentation/overall_nine_noisy.csv) · [Condition means](figures/tables/presentation/condition_fivefold_means.csv) |
+| Slide 10 · F1 by sleep stage | [PNG](figures/images/stage_f1_presentation.png) / [SVG](figures/images/stage_f1_presentation.svg) | [Plotting script](figures/plots/stage_f1_from_predictions.py) · [Stage means and SDs](figures/tables/presentation/stage_f1_values.csv) · [Scores by fold and condition](figures/tables/presentation/stage_f1_per_condition.csv) · [Prediction checks](figures/metadata/stage_f1_prediction_check.json) |
+
+The E2 sensitivity plot and slides 6–7 use saved scores. For slides 6–7, the presentation CSV rounds the E5 and E6 standard deviations to two decimals. Run the script with `--repo .` to calculate them from the fold results. The EEG examples need a preprocessed recording. To rebuild slide 10 from predictions, pass the folder of 50 original E6 prediction files with `--e6-dir`. The script reads the [E2](results/E2_noisy_baseline/e2_details.json) and [E5](results/E5_dae/) scores from this repository. [Original input hashes](figures/metadata/stage_f1_reference_sources.json)
+
 ## Interactive Demo
 
 **[Open Sleep Lab](https://sleep-lab-7qq.pages.dev/)**
@@ -133,6 +145,8 @@ If you downloaded a ZIP and are running E5’s baseline verification, point it t
 ```bash
 export E2_REFERENCE_CSV=results/E2_noisy_baseline/predictions_with_ids.csv
 ```
+
+The E5 verification records refer to the former `E3-bandpass` branch. Its [original E2 predictions at commit `c2547fb`](https://github.com/0110NiZ/Sleep/blob/c2547fb140e44f608d98067f34ba36536379612b/result/e2_v2/predictions_with_ids.csv) are still available.
 
 ### Recreate the figures
 
