@@ -17,6 +17,9 @@ docs/checks/*.lock
 *.edf
 *.npz
 *.pth
+!checkpoints/E1_clean_baseline/fold[0-4]/best_validation_macro_f1.pth
+!checkpoints/E5_dae/fold[0-4]/best.pth
+!checkpoints/E6_noise_augmentation/fold[0-4]/best.pth
 *.pt
 *.zip
 .DS_Store

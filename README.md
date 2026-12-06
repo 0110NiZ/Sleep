@@ -114,8 +114,8 @@ python -m pip check
 ```
 
 - **EEG data.** Place the 39 preprocessed `.npz` recordings in `data/processed/sleep-edf-20/`. [Download and preprocessing code](experiments/support/data_prep/) · [Recording checks](docs/checks/)
-- **Model weights.** E2–E5 use the [E1 classifier weights](runs/clean_baseline_5fold/). For each fold `N` (0–4), the E1 weights are in `runs/clean_baseline_5fold/foldN_seed123/best_validation_macro_f1.pth` and the matching configuration is in `configs/clean_baseline_foldN.json`. The five E5 autoencoders are saved as `best.pth` in `fold0` through `fold4` under [E5 results](results/E5_dae/).
-- **Files we share separately.** The full processed EEG and full prediction bundles can be obtained from the group. The five E6 checkpoints are available in the [E6 weights release](https://github.com/0110NiZ/Sleep/releases/tag/e6-weights-v1). Fold-level scores and comparison tables are already in this repository.
+- **Model weights.** The [checkpoints](checkpoints/) folder contains the [E1 baseline classifiers](checkpoints/E1_clean_baseline/), [E5 denoising autoencoders](checkpoints/E5_dae/) and [E6 noise-trained classifiers](checkpoints/E6_noise_augmentation/). Each has five folders, `fold0` through `fold4`. E2–E5 reuse the E1 classifier for the same fold. For fold `N`, its weights are in `checkpoints/E1_clean_baseline/foldN/best_validation_macro_f1.pth` and its configuration is in `configs/clean_baseline_foldN.json`. E5 and E6 use the filename `best.pth`.
+- **Files we share separately.** The full processed EEG and full prediction bundles can be obtained from the group. Fold-level scores and comparison tables are already in this repository.
 
 If you downloaded a ZIP and are running E5's baseline verification, point it to the archived E2 predictions:
 

@@ -4,18 +4,19 @@ import argparse,csv,sys,json,hashlib
 from functools import lru_cache
 from types import SimpleNamespace
 ROOT=Path(__file__).resolve().parent
+PROJECT = ROOT.parent
+CHECKPOINTS = PROJECT / 'checkpoints'
 parser=argparse.ArgumentParser(description='Rebuild browser assets from the formal experiment inputs and checkpoints.')
 parser.add_argument('--data-dir',type=Path,required=True,help='Directory containing the 39 original clean NPZ files')
-parser.add_argument('--baseline-dir',type=Path,required=True,help='Contains fold0..fold4/best_validation_macro_f1.pth')
-parser.add_argument('--e5-dir',type=Path,required=True,help='Contains fold0..fold4/best.pth and selection.json')
-parser.add_argument('--e6-dir',type=Path,required=True,help='Contains fold0..fold4/best.pth and selection.json')
+parser.add_argument('--baseline-dir', type=Path, default=CHECKPOINTS / 'E1_clean_baseline', help='E1 fold directories')
+parser.add_argument('--e5-dir', type=Path, default=CHECKPOINTS / 'E5_dae', help='E5 fold directories')
+parser.add_argument('--e6-dir', type=Path, default=CHECKPOINTS / 'E6_noise_augmentation', help='E6 fold directories')
 parser.add_argument('--check-inputs',action='store_true',help='Check all recordings and load all 15 models without exporting')
 args=parser.parse_args()
 import numpy as np
 import torch
 import onnxruntime as ort
 from scipy.signal import butter,sosfiltfilt
-PROJECT=ROOT.parent
 sys.path.insert(0,str(PROJECT))
 sys.path.insert(0,str(PROJECT/'AttnSleep'))
 from model.model import AttnSleep
@@ -31,8 +32,16 @@ with (PROJECT/'results/E3_bandpass/comparison/parameter_selection.csv').open(enc
     e3={int(row['fold']):row['selected_filter'] for row in csv.DictReader(handle)}
 selection=read(PROJECT/'results/E4_wavelet/selection_frozen.json')['folds']
 e4={f:selection[str(f)]['candidate'] for f in range(5)}
+
+def selection_root(weights, experiment):
+    if weights.resolve() == CHECKPOINTS / experiment:
+        return PROJECT / 'results' / experiment
+    return weights
+
+e5_selections = selection_root(args.e5_dir, 'E5_dae')
+e6_selections = selection_root(args.e6_dir, 'E6_noise_augmentation')
 for f in range(5):
-    for path in [args.baseline_dir/f'fold{f}'/'best_validation_macro_f1.pth',args.e5_dir/f'fold{f}'/'best.pth',args.e5_dir/f'fold{f}'/'selection.json',args.e6_dir/f'fold{f}'/'best.pth',args.e6_dir/f'fold{f}'/'selection.json']:
+    for path in [args.baseline_dir/f'fold{f}'/'best_validation_macro_f1.pth',args.e5_dir/f'fold{f}'/'best.pth',e5_selections/f'fold{f}'/'selection.json',args.e6_dir/f'fold{f}'/'best.pth',e6_selections/f'fold{f}'/'selection.json']:
         if not path.is_file():parser.error(f'Missing input: {path}')
 for name in files:
     if not (args.data_dir/name).is_file():parser.error(f'Missing clean recording: {name}')
@@ -49,7 +58,8 @@ def baseline(fold):
 def trained(fold,kind):
     folder=(args.e5_dir if kind=='dae' else args.e6_dir)/f'fold{fold}'
     path=folder/'best.pth'
-    if hashlib.sha256(path.read_bytes()).hexdigest()!=read(folder/'selection.json')['checkpoint_sha256']:
+    selections = e5_selections if kind == 'dae' else e6_selections
+    if hashlib.sha256(path.read_bytes()).hexdigest()!=read(selections/f'fold{fold}'/'selection.json')['checkpoint_sha256']:
         raise ValueError(f'Checkpoint hash mismatch: {kind}, fold {fold}')
     ck=torch.load(path,map_location='cpu',weights_only=True)
     m=DAE(ck['scale']) if kind=='dae' else AttnSleep()

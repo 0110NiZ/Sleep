@@ -41,7 +41,7 @@ from experiments.support.shared.noise_conditions import apply_noise, apply_noise
 from experiments.E2_noisy_baseline import run_e2_evaluation as e2
 
 
-from experiments.support.shared.project_paths import BASELINE_DIR, RESULT_ROOT, E2_DIR, baseline_fold
+from experiments.support.shared.project_paths import BASELINE_DIR, RESULT_ROOT, E2_DIR, baseline_fold, baseline_config_path
 
 
 
@@ -380,7 +380,7 @@ def load_model(fold):
     )
 
     cfg = read_json(
-        folder / "config.json"
+        baseline_config_path(folder, fold)
     )
 
     assert int(cfg["fold"]) == fold

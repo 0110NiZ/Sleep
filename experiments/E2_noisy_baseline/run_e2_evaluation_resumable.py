@@ -30,7 +30,7 @@ if not __package__:
     sys.path.insert(0, str(ROOT))
 
 from experiments.E2_noisy_baseline import run_e2_evaluation as legacy_e2
-from experiments.support.shared.project_paths import E2_DIR, baseline_fold
+from experiments.support.shared.project_paths import BASELINE_DIR, E2_DIR, baseline_fold, baseline_config_path
 from model.model import AttnSleep
 from experiments.support.shared.noise_conditions import apply_noise, apply_noise_v2
 
@@ -298,9 +298,7 @@ def main():
     parser.add_argument(
         "--baseline-dir",
         type=Path,
-        default=Path(
-            "/mnt/d/SleepProject/baseline"
-        ),
+        default=BASELINE_DIR,
     )
 
     parser.add_argument(
@@ -530,7 +528,7 @@ def main():
         folder = baseline_fold(fold, args.baseline_dir.resolve())
 
         config = load_json(
-            folder / "config.json"
+            baseline_config_path(folder, fold)
         )
 
         if int(config["fold"]) != fold:

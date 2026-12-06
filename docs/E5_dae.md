@@ -10,7 +10,7 @@ Use the 39 original preprocessed EEG recordings, the corresponding E1 checkpoint
 
 ```bash
 export SLEEP_DATA_DIR=data/processed/sleep-edf-20
-export SLEEP_BASELINE_DIR=Sleep_Baseline_5fold
+export SLEEP_BASELINE_DIR=checkpoints/E1_clean_baseline
 export E2_REFERENCE_CSV=results/E2_noisy_baseline/predictions_with_ids.csv
 python experiments/E5_dae/check_e5.py
 python experiments/E5_dae/run_e5_pipeline.py
@@ -27,6 +27,6 @@ Training samples the nine noisy conditions uniformly, with noise varying by fold
 
 [50 test scores and reconstruction errors](../results/E5_dae/test_per_fold.csv) · [Model selections](../results/E5_dae/all_selections_frozen.json) · [Results and limitations](../results/E5_dae/E5_RESULT_REPORT.md) · [Verification](../results/E5_dae/final_verification.json)
 
-The five trained DAEs are in the [E5 results directory](../results/E5_dae/). Each fold has a `best.pth` alongside its `selection.json` and `test_metrics.json`. The group shares the 50 prediction NPZs (`E5_predictions.zip`) separately.
+Each fold's `best.pth` is in [E5 checkpoints](../checkpoints/E5_dae/). Its `selection.json` and `test_metrics.json` are in the matching fold under [E5 results](../results/E5_dae/). The group shares the 50 prediction NPZs (`E5_predictions.zip`) separately.
 
 RMSE and SNR pool signal samples within each fold and condition. Clean SNR improvement is undefined. CPU timing includes both DAE and classifier, and training time includes validation. Strong Gaussian noise produced variable scores across folds. Individual waveform reconstructions require another inference run with the EEG and weights.

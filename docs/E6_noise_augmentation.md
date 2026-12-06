@@ -22,4 +22,4 @@ Each training segment has a 50% chance of staying clean. The other half sample o
 
 [Fold and condition scores](../results/E6_noise_augmentation/test_per_fold.csv) · [Frozen selections](../results/E6_noise_augmentation/all_selections_frozen.json) · [Five-fold summary](../results/E6_noise_augmentation/overall.json) · [Prediction and weight checks](checks/integration_20261110/)
 
-The archive keeps 100 validation records per fold. The group shares the 50 prediction NPZs and five model weights separately. E6 and the frozen-classifier methods use matched test conditions. Retraining, initialization and checkpoint selection can all contribute to the observed difference. The 50% clean probability was fixed in advance.
+The archive keeps 100 validation records per fold. Each fold's `best.pth` is in [E6 checkpoints](../checkpoints/E6_noise_augmentation/). The group shares the 50 prediction NPZs separately. E6 and the frozen-classifier methods use matched test conditions. Retraining, initialization and checkpoint selection can all contribute to the observed difference. The 50% clean probability was fixed in advance.

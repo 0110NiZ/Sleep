@@ -12,7 +12,7 @@ if not __package__:
 from experiments.E2_noisy_baseline import run_e2_evaluation as e2
 from experiments.support.shared.noise_conditions import apply_noise, apply_noise_v2
 from experiments.E4_wavelet.wavelet_denoising import denoise
-from experiments.support.shared.project_paths import E2_DIR, ROOT, BASELINE_DIR, RESULT_ROOT, baseline_fold
+from experiments.support.shared.project_paths import E2_DIR, ROOT, BASELINE_DIR, RESULT_ROOT, baseline_fold, baseline_config_path
 
 
 def save(path, obj):
@@ -37,7 +37,7 @@ def table(path, rows):
 
 def model_for(fold):
     folder=baseline_fold(fold)
-    cfg=load(folder/'config.json'); assert cfg['fold']==fold
+    cfg=load(baseline_config_path(folder, fold)); assert cfg['fold']==fold
     state=torch.load(folder/'best_validation_macro_f1.pth',weights_only=True,map_location='cpu')
     model=e2.AttnSleep().eval();model.load_state_dict(state['state_dict'],strict=True)
     return model,int(cfg['batch_size'])

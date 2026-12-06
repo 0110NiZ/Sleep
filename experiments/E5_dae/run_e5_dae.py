@@ -13,7 +13,7 @@ from experiments.E2_noisy_baseline import run_e2_evaluation as e2
 from experiments.support.shared.noise_conditions import apply_noise, apply_noise_v2
 
 from experiments.support.shared.e2_reference import verified_e2_table
-from experiments.support.shared.project_paths import ROOT, BASELINE_DIR, RESULT_ROOT, configured, baseline_fold
+from experiments.support.shared.project_paths import ROOT, BASELINE_DIR, RESULT_ROOT, configured, baseline_fold, baseline_config_path
 BASE=configured('E5_BASELINE_ROOT', BASELINE_DIR)
 OUT=RESULT_ROOT/'e5_dae'
 def load(p):return json.loads(Path(p).read_text(encoding='utf-8-sig'))
@@ -28,7 +28,7 @@ def seed_all(seed):
     random.seed(seed);np.random.seed(seed);torch.manual_seed(seed);torch.cuda.manual_seed_all(seed)
 def baseline(fold,device):
     folder=baseline_fold(fold, BASE)
-    cfg=load(folder/'config.json');assert cfg['fold']==fold
+    cfg=load(baseline_config_path(folder, fold));assert cfg['fold']==fold
     state=torch.load(folder/'best_validation_macro_f1.pth',map_location='cpu',weights_only=True)
     m=e2.AttnSleep();m.load_state_dict(state['state_dict'],strict=True)
     m.eval().to(device);m.requires_grad_(False)

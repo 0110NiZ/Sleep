@@ -17,7 +17,7 @@ Three noise types at three strengths give nine noisy conditions. The clean refer
 ## Run from the repository root
 
 ```bash
-python experiments/E2_noisy_baseline/run_e2_evaluation_resumable.py --fold all --conditions all --data-dir data/processed/sleep-edf-20 --baseline-dir Sleep_Baseline_5fold --output-dir results/local/e2
+python experiments/E2_noisy_baseline/run_e2_evaluation_resumable.py --fold all --conditions all --data-dir data/processed/sleep-edf-20 --baseline-dir checkpoints/E1_clean_baseline --output-dir results/local/e2
 python experiments/E2_noisy_baseline/finalize_e2_results.py --e2-dir results/local/e2 --data-dir data/processed/sleep-edf-20
 ```
 

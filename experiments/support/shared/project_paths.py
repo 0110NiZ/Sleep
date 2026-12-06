@@ -7,7 +7,9 @@ def configured(name, default):
     return value.resolve() if value.is_absolute() else (ROOT / value).resolve()
 DATA_DIR = configured("SLEEP_DATA_DIR", ROOT / "data/processed/sleep-edf-20")
 RAW_DIR = configured("SLEEP_RAW_DIR", ROOT / "data/raw/sleep-edf-20")
-BASELINE_DIR = configured("SLEEP_BASELINE_DIR", ROOT / "Sleep_Baseline_5fold")
+E1_CHECKPOINTS = ROOT / "checkpoints" / "E1_clean_baseline"
+legacy_baseline = ROOT / "Sleep_Baseline_5fold"
+BASELINE_DIR = configured("SLEEP_BASELINE_DIR", legacy_baseline if legacy_baseline.is_dir() else E1_CHECKPOINTS)
 RESULT_ROOT = configured("SLEEP_RESULT_DIR", ROOT / "results/local")
 def e2_result_dir(root):
     """Use an existing legacy local directory; never silently choose between two."""
@@ -26,3 +28,9 @@ def baseline_fold(fold, root=None):
     if len(found) != 1:
         raise ValueError(f"Expected exactly one checkpoint folder for fold {fold}: {candidates}; found {found}")
     return found[0]
+
+def baseline_config_path(folder, fold):
+    """Published checkpoints use configs/; training runs keep config.json beside the weights."""
+    if folder.resolve().parent == E1_CHECKPOINTS:
+        return ROOT / "configs" / f"clean_baseline_fold{fold}.json"
+    return folder / "config.json"

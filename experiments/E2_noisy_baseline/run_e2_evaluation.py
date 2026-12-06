@@ -38,7 +38,7 @@ if not __package__:
 
 from experiments.support.shared.noise_conditions import apply_noise, apply_noise_v2
 
-from experiments.support.shared.project_paths import DATA_DIR, BASELINE_DIR, E2_DIR, baseline_fold
+from experiments.support.shared.project_paths import DATA_DIR, BASELINE_DIR, E2_DIR, baseline_fold, baseline_config_path
 OUTPUT_DIR = E2_DIR
 
 SPLIT_FILE = (
@@ -330,7 +330,7 @@ def main():
         fold_dir = baseline_fold(fold)
 
         cfg = json.loads(
-            (fold_dir / "config.json").read_text(
+            baseline_config_path(fold_dir, fold).read_text(
                 encoding="utf-8"
             )
         )

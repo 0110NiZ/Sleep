@@ -104,18 +104,13 @@ Rebuilding is **not needed to run the demo**. Use the original experiment Python
 environment plus `onnx==1.17.0` and `onnxruntime==1.20.1`, with your own paths:
 
 ```bash
-python demo/build_assets.py --data-dir "/path/to/clean-npz" --baseline-dir "/path/to/Sleep_Baseline_5fold" --e5-dir results/E5_dae --e6-dir "/path/to/e6_weights"
+python demo/build_assets.py --data-dir "/path/to/clean-npz"
 python demo/prepare_page.py
 python demo/refresh_asset_hashes.py
 python demo/validate.py --inference
 ```
 
-Baseline: `fold0`–`fold4/best_validation_macro_f1.pth`.
-E5 and E6: `fold0`–`fold4`, each containing `best.pth` and matching `selection.json`.
-The clean NPZ files must be the formal experiment inputs. E5/E6 checkpoint hashes
-are checked. The exporter reads project code, splits and validation selections
-relative to this repository; all private data/weight paths are explicit arguments.
-It does not depend on the author's desktop paths or old local server adapters.
+The exporter reads the 15 model weights from [checkpoints](../checkpoints/) and checks the E5 and E6 files against each fold's `selection.json` in [results](../results/). Use the original clean NPZ recordings. To export from another run, pass `--baseline-dir`, `--e5-dir` or `--e6-dir`. In an external E5 or E6 run, each fold must contain its own `best.pth` and `selection.json`.
 Keep `dist/inference.js` and `dist/vendor/` when rebuilding.
 
 ## Troubleshooting and attribution
