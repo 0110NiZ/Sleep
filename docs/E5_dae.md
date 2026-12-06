@@ -27,4 +27,6 @@ Training samples the nine noisy conditions uniformly, with noise varying by fold
 
 [50 test scores and reconstruction errors](../results/E5_dae/test_per_fold.csv) · [Model selections](../results/E5_dae/all_selections_frozen.json) · [Results and limitations](../results/E5_dae/E5_RESULT_REPORT.md) · [Verification](../results/E5_dae/final_verification.json)
 
-RMSE and SNR pool signal samples within each fold and condition. Clean SNR improvement is undefined. CPU timing includes both DAE and classifier, and training time includes validation. Strong Gaussian noise produced variable scores across folds. The group shares the five trained DAEs and the 50 prediction NPZs (E5_predictions.zip) separately. Individual waveform reconstructions require another inference run with the EEG and weights.
+The five trained DAEs are in the [E5 results directory](../results/E5_dae/). Each fold has a `best.pth` alongside its `selection.json` and `test_metrics.json`. The group shares the 50 prediction NPZs (`E5_predictions.zip`) separately.
+
+RMSE and SNR pool signal samples within each fold and condition. Clean SNR improvement is undefined. CPU timing includes both DAE and classifier, and training time includes validation. Strong Gaussian noise produced variable scores across folds. Individual waveform reconstructions require another inference run with the EEG and weights.

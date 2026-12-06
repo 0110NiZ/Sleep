@@ -104,7 +104,7 @@ Rebuilding is **not needed to run the demo**. Use the original experiment Python
 environment plus `onnx==1.17.0` and `onnxruntime==1.20.1`, with your own paths:
 
 ```bash
-python demo/build_assets.py --data-dir "/path/to/clean-npz" --baseline-dir "/path/to/Sleep_Baseline_5fold" --e5-dir "/path/to/e5_weights" --e6-dir "/path/to/e6_weights"
+python demo/build_assets.py --data-dir "/path/to/clean-npz" --baseline-dir "/path/to/Sleep_Baseline_5fold" --e5-dir results/E5_dae --e6-dir "/path/to/e6_weights"
 python demo/prepare_page.py
 python demo/refresh_asset_hashes.py
 python demo/validate.py --inference
