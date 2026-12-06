@@ -130,7 +130,6 @@ If you downloaded a ZIP and are running E5's baseline verification, point it to 
 export E2_REFERENCE_CSV=results/E2_noisy_baseline/predictions_with_ids.csv
 ```
 
-The E5 verification records refer to the former `E3-bandpass` branch. Its [original E2 predictions at commit `c2547fb`](https://github.com/0110NiZ/Sleep/blob/c2547fb140e44f608d98067f34ba36536379612b/result/e2_v2/predictions_with_ids.csv) are still available.
 
 ### Generate plots
 
