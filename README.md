@@ -76,6 +76,13 @@ For each fold, we averaged Macro-F1 across the nine noisy settings, giving each 
 Each cell shows how many percentage points a method gained or lost compared with E2 on the same noisy segments. Wavelet denoising gained **44.45 points** under strong Gaussian noise. Under strong baseline drift, it fell **0.71 points below E2**, while the DAE gained **50.18 points**. [Values behind the heatmap](figures/tables/condition_deltas.csv)
 
 
+## Visualizations
+
+The project includes EEG waveform plots, noise comparisons, filter evaluations, confusion matrices, and classification performance charts.
+
+Plots and the scripts used to generate them are available in the [figures](figures/) directory. The corresponding experiment results are stored in [results](results/).
+
+
 ## Interactive Demo
 
 **[Open Sleep Lab](https://sleep-lab-7qq.pages.dev/)**
