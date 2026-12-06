@@ -1,21 +1,5 @@
 
-"""E3: Butterworth Band-pass Filtering.
-
-Evaluate four predefined filters on both Validation and Test.
-
-Stages:
-    validation - evaluate all filters and E2 no-filter baseline
-    test       - evaluate all filters and compare with saved E2 results
-    summary    - merge results and generate visualizations
-
-Run from repository root:
-    python experiments/E3_bandpass/run_e3_bandpass.py --stage validation --fold all
-    python experiments/E3_bandpass/run_e3_bandpass.py --stage test --fold all
-    python experiments/E3_bandpass/run_e3_bandpass.py --stage summary
-
-Output:
-    results/local/YYYYMMDD-HHMMSS-E3/ (default output root)
-"""
+"""E3: Butterworth Band-pass Filtering."""
 
 import argparse
 import csv
@@ -79,8 +63,8 @@ DEVICE = torch.device("cpu")
 
 
 # ============================================================
-# 2. Predefined filter candidates
-# Do not modify these after looking at Test performance.
+# 2. Filter candidates
+# Selected using validation data
 # ============================================================
 
 CANDIDATES = [
@@ -217,7 +201,7 @@ def sha256(path):
 
 
 # ============================================================
-# 4. Record experiment settings
+# 4. Experiment settings
 # ============================================================
 
 def settings():
@@ -244,7 +228,7 @@ def settings():
 
 
 # ============================================================
-# 5. Create/reuse one timestamped experiment folder
+# 5. Experiment output directory
 # ============================================================
 
 def get_run_directory(stage, requested):
@@ -268,7 +252,6 @@ def get_run_directory(stage, requested):
 
     elif stage == "validation":
 
-        # Hong Kong local date and time
         now = datetime.now(
             ZoneInfo("Asia/Hong_Kong")
         )
@@ -335,7 +318,6 @@ def get_run_directory(stage, requested):
             info,
         )
 
-        # Keep the same directory for Test and Summary
         ACTIVE_FILE.write_text(
             str(run_dir),
             encoding="utf-8",
@@ -356,7 +338,6 @@ def get_run_directory(stage, requested):
             ).strip()
         )
 
-    # Ensure the experiment still uses the same inputs
     info = read_json(
         run_dir / "experiment_info.json"
     )
@@ -493,7 +474,7 @@ def filtered_inference(
         clean = clean_x[start:end]
 
         # ----------------------------------------
-        # Generate identical noise instances to E2
+        # Use the same simulated noise as E2
         # ----------------------------------------
 
         if condition["noise_type"] == "clean":
@@ -538,7 +519,7 @@ def filtered_inference(
         assert np.isfinite(filtered).all()
 
         # ----------------------------------------
-        # Same prediction function as E2
+        # Use E2 prediction function
         # ----------------------------------------
 
         pred = e2.predict(
@@ -554,7 +535,7 @@ def filtered_inference(
         predictions.append(pred)
 
         # ----------------------------------------
-        # Signal recovery metrics
+        # Calculate signal reconstruction error
         # ----------------------------------------
 
         reference = clean.astype(
@@ -615,8 +596,7 @@ def filtered_inference(
 
 
 # ============================================================
-# 9. E2 reference inference on Validation
-# No filtering
+# 9. E2 baseline on validation
 # ============================================================
 
 def e2_validation_inference(
@@ -734,7 +714,7 @@ def metric_row(
 
 
 # ============================================================
-# 11. Evaluate one fold: Validation or Test
+# 11. Evaluate one fold
 # ============================================================
 
 def evaluate_fold(
@@ -754,7 +734,7 @@ def evaluate_fold(
         else split["test"]
     )
 
-    # Reuse exact E2-v2 data loading
+    # Use E2 data loading
     clean_x, y, sample_ids = e2.load_test(
         group
     )
