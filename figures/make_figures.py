@@ -1,4 +1,4 @@
-"""Build presentation figure inputs from the committed test results."""
+"""Build figure inputs from the committed test results."""
 import argparse
 import csv
 import json
