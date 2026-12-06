@@ -85,7 +85,7 @@ Project-wide comparison plots and plotting scripts are available in [figures](fi
 
 ## Interactive Demo
 
-**[Open Sleep Lab](https://sleep-lab-7qq.pages.dev/)**
+**[Open Interactive Demo](https://sleep-lab-7qq.pages.dev/)**
 
 Pick a test segment and try strong Gaussian noise. Turn on the clean overlay to see how the waveform changes, then compare the predicted stages. Switch to baseline drift on the same segment to try a different kind of noise. The demo comes with its own samples and models.
 
@@ -151,7 +151,7 @@ This command reads the saved scores and writes two files to a new folder. Open `
 python experiments/support/comparison/summarize_all_experiments.py --e3 results/E3_bandpass/comparison/selected_per_fold.csv --out results/local/analysis-summary
 ```
 
-For E3, the table uses the passband selected for each fold from its validation scores. The clean baseline uses the E1 CPU recheck that matches E2 Clean. [E3 selection record](results/E3_bandpass/comparison/) · [E1 reproduction record](docs/checks/reproduction/e1_comparison.json)
+
 
 
 ## Team and Acknowledgements
