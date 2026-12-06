@@ -1,17 +1,23 @@
-# E6 正式测试比较
+# E6 Noise Augmentation Results
 
-以下为五折均值 ± 样本标准差；单位为百分比，差值单位为百分点。
+With noise-augmented training, mean test Macro-F1 across nine simulated noise conditions rose from **58.14%** (E2 baseline) to **73.37%** (E6), a gain of **15.22 percentage points**. On clean EEG, Macro-F1 fell from **75.08%** to **74.24%**, a drop of **0.84 points**.
 
-| 方法 | 九噪声平均 Macro-F1 | Clean Macro-F1 |
+## Overall test scores
+
+Scores are five-fold mean Macro-F1 (%) ± sample standard deviation. The noisy score gives each of the nine conditions equal weight within a fold. Differences are calculated before rounding.
+
+| Method | Mean noisy Macro-F1 (%) | Clean Macro-F1 (%) |
 |---|---:|---:|
-| E2 | 58.14 ± 3.46 | 75.08 ± 4.32 |
-| E4 | 62.93 ± 5.81 | 71.42 ± 5.78 |
-| E5 | 69.89 ± 7.74 | 73.81 ± 3.61 |
-| E6 | 73.37 ± 4.46 | 74.24 ± 4.73 |
+| E2 baseline | 58.14 ± 3.46 | 75.08 ± 4.32 |
+| E4 wavelet denoising | 62.93 ± 5.81 | 71.42 ± 5.78 |
+| E5 denoising autoencoder | 69.89 ± 7.74 | 73.81 ± 3.61 |
+| E6 noise augmentation | 73.37 ± 4.46 | 74.24 ± 4.73 |
 
-E3 尚未导入逐折结果，不能用总均值代替配对数据。
+## Results by noise condition
 
-| 条件 | E6 Macro-F1 | ΔE2 | ΔE4 | ΔE5 |
+Each difference is E6 minus the named method, in percentage points (pp).
+
+| Condition | E6 Macro-F1 (%) | E6 minus E2 (pp) | E6 minus E4 (pp) | E6 minus E5 (pp) |
 |---|---:|---:|---:|---:|
 | Clean | 74.24 ± 4.73 | -0.84 | +2.82 | +0.43 |
 | Gaussian_Low | 73.98 ± 4.49 | -0.47 | +2.97 | +0.72 |
@@ -24,12 +30,14 @@ E3 尚未导入逐折结果，不能用总均值代替配对数据。
 | Burst_Medium | 74.06 ± 4.53 | +0.79 | +3.94 | +0.93 |
 | Burst_High | 73.91 ± 4.62 | +3.33 | +6.06 | +2.36 |
 
-各折九噪声平均 Macro-F1 的差值：
+## Mean noisy Macro-F1 differences by fold
 
-- E6 − E2: +13.84, +13.31, +11.84, +18.26, +18.87 pp
-- E6 − E4: +14.29, +8.46, +7.29, +10.49, +11.65 pp
-- E6 − E5: +6.63, -0.48, +8.39, +1.23, +1.62 pp
+| Fold | E6 minus E2 (pp) | E6 minus E4 (pp) | E6 minus E5 (pp) |
+|---|---:|---:|---:|
+| 1 | +13.84 | +14.29 | +6.63 |
+| 2 | +13.31 | +8.46 | -0.48 |
+| 3 | +11.84 | +7.29 | +8.39 |
+| 4 | +18.26 | +10.49 | +1.23 |
+| 5 | +18.87 | +11.65 | +1.62 |
 
-限制：五折训练集重叠，五个差值不应视为五次独立重复实验；不据此直接宣称统计显著性。
-单个固定训练 seed；50% Clean 是预先固定的起始配方，未证明为最优。
-E6 不重建波形，RMSE 和 SNR improvement 不适用。推理耗时仅在相同硬件和计时口径下比较。
+E6 scored above E2 in every fold and above E5 in four of the five folds. The training sets overlap across folds, so these differences describe variation within this evaluation.

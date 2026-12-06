@@ -1,26 +1,12 @@
-# E5 DAE 实验结果与交接
+# E5 Denoising Autoencoder Results
 
-九噪声 Test Macro-F1：**69.89% ± 7.74%**（五折均值 ± 样本标准差）。相对 E2 提高 **11.75 个百分点**，相对 E4 提高 **6.96 个百分点**。
-Clean Macro-F1：**73.81% ± 3.61%**，相对 E2 降低 **1.27 个百分点**。
+Across nine simulated noise conditions, the denoising autoencoder (DAE) reached **69.89% mean test Macro-F1**, 11.75 percentage points above the E2 baseline and 6.96 points above E4 wavelet denoising. On clean EEG, E5 scored **73.81%**, 1.27 points below E2.
 
-## 协议与核验
+## Results by noise condition
 
-五折受试者划分、Noise v2、样本 ID、E1 权重保持一致。E2 的 423,080 条预测复现差异为零。训练只使用当前折训练片段及对应 Clean 参考；验证十条件等权平均 Macro-F1 选模。所有五折选模冻结后进行 CPU 测试。没有用测试结果调整配置。
-独立核验通过：50 个预测文件、423,080 条样本 ID/真实标签、分类指标、混淆矩阵、选模记录和 checkpoint 哈希。NPZ 文件哈希不同于 E4 重新打包文件，不能声称文件逐字节相同；基线预测复现已单独核验。
+Scores are five-fold mean Macro-F1 (%). The E5 column also shows the sample standard deviation. Differences are calculated before rounding and reported in percentage points (pp).
 
-## 五折结果
-
-| 折 | 训练轮数 | 选中轮次 | Clean F1 (%) | 九噪声 F1 (%) |
-|---|---:|---:|---:|---:|
-| 1 | 7 | 1 | 69.57 | 60.71 |
-| 2 | 30 | 30 | 76.18 | 75.86 |
-| 3 | 7 | 1 | 70.74 | 62.58 |
-| 4 | 30 | 28 | 74.47 | 72.79 |
-| 5 | 30 | 26 | 78.11 | 77.49 |
-
-## 分条件比较
-
-| 条件 | E2 F1 (%) | E4 F1 (%) | E5 F1 (%) | E5 − E2 (pp) |
+| Condition | E2 baseline | E4 wavelet | E5 DAE | E5 minus E2 (pp) |
 |---|---:|---:|---:|---:|
 | Clean | 75.08 | 71.42 | 73.81 ± 3.61 | -1.27 |
 | Gaussian_Low | 74.45 | 71.01 | 73.26 ± 4.07 | -1.19 |
@@ -32,17 +18,20 @@ Clean Macro-F1：**73.81% ± 3.61%**，相对 E2 降低 **1.27 个百分点**。
 | Burst_Low | 74.30 | 71.05 | 73.77 ± 3.94 | -0.53 |
 | Burst_Medium | 73.26 | 70.11 | 73.13 ± 4.88 | -0.13 |
 | Burst_High | 70.58 | 67.85 | 71.54 ± 6.50 | +0.97 |
+| Nine-noise average | 58.14 | 62.93 | 69.89 ± 7.74 | +11.75 |
 
-## 解释与限制
+The largest gain over E2 came under strong baseline drift (+50.18 pp). Under medium Gaussian noise, the DAE recovered the waveform with a lower RMSE than wavelet denoising (5.96 vs. 6.76 µV). Wavelet denoising gave the higher sleep-staging Macro-F1 on those same segments (68.18% vs. 65.50%). Under low Gaussian noise, the DAE reduced the signal-to-noise ratio by an average of 4.92 dB.
 
-DAE 的平均优势主要来自中、强漂移和中、强高斯噪声。其高斯噪声表现仍低于 E4，小波与 DAE 的优势条件不同。Clean、低高斯以及低/中 Burst 存在下降，不能概括为所有条件均改善。
-第1、3折在第7轮提前停止，均选择第1轮；其他折运行30轮。强高斯条件跨折标准差很大（约26.15个百分点），模型学习效果不均匀。这是预先固定的提前停止规则产生的结果，不据测试表现重训或换参。单随机种子、有限训练预算和模拟噪声限制应在报告中说明，不声称统计显著性。
-RMSE/SNR以预处理Clean EEG为参考，不代表绝对无伪迹。低高斯条件平均SNR improvement为负；即使重建改善，分类也不一定同步改善。SNR improvement按每折所有采样点的误差能量计算，再对五折取平均。
-训练加每轮验证总计约 2.38 小时。CPU去噪加分类平均约 0.790 ms/epoch，预热后测量，不含加噪、磁盘读取或GPU训练；跨机器不能直接比较耗时。
+## Results by fold
 
-## 文件交接
+The noisy score gives each of the nine noise conditions equal weight within a fold. The selected epoch is the checkpoint chosen on validation data.
 
-小文件及图表：`result/e5_dae/`。完整结果、五折 `best.pth` / `latest.pth`、50个逐样本预测 NPZ：`result/local/e5_dae/`，通过组内共享存储交接。GitHub不自动上传权重或预测大文件。
-实现：`scripts/dae_model.py`、`scripts/run_e5_dae.py`；配置：`configs/e5_dae.json`；运行说明：`E5_RUN.md`；代码分支：`E5-dae`，实验实现提交 `887ff31`。
+| Fold | Training epochs | Selected epoch | Clean Macro-F1 (%) | Mean noisy Macro-F1 (%) |
+|---|---:|---:|---:|---:|
+| 1 | 7 | 1 | 69.57 | 60.71 |
+| 2 | 30 | 30 | 76.18 | 75.86 |
+| 3 | 7 | 1 | 70.74 | 62.58 |
+| 4 | 30 | 28 | 74.47 | 72.79 |
+| 5 | 30 | 26 | 78.11 | 77.49 |
 
-E6可以独立使用同一Clean数据、划分、Noise v2和评价协议，不需要DAE的输出作为训练输入。此次未启动E6。
+Training and validation across all five folds took 2.38 hours. CPU denoising and classification averaged 0.790 ms per 30-second EEG segment after warm-up, excluding noise generation and disk reads.
