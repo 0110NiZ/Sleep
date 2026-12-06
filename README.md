@@ -81,11 +81,11 @@ Each cell shows the change in Macro-F1 relative to E2 under the same noise condi
 
 | Figure | Image | Plotting code | Source data |
 |---|---|---|---|
-| One EEG segment under three types of noise | [PNG](figures/images/test_eeg_with_noise.png) | [Python](figures/plots/test_eeg_with_noise.py) | [EEG recording](https://physionet.org/content/sleep-edfx/1.0.0/sleep-cassette/SC4021E0-PSG.edf) · [Stage labels](https://physionet.org/content/sleep-edfx/1.0.0/sleep-cassette/SC4021EH-Hypnogram.edf) · [Segment and noise settings](figures/metadata/test_eeg_with_noise.json) |
+| **Report Fig. 4.1** · One EEG segment under three types of noise | [PNG](figures/images/test_eeg_with_noise.png) | [Python](figures/plots/test_eeg_with_noise.py) | [EEG recording](https://physionet.org/content/sleep-edfx/1.0.0/sleep-cassette/SC4021E0-PSG.edf) · [Stage labels](https://physionet.org/content/sleep-edfx/1.0.0/sleep-cassette/SC4021EH-Hypnogram.edf) · [Segment and noise settings](figures/metadata/test_eeg_with_noise.json) |
 | Effect of noise strength on the baseline | [PNG](figures/images/E2_noise_impact.png) | [Python](figures/plots/E2_noise_impact.py) | [Scores by condition](figures/tables/baseline_noise.csv) · [Clean reference](figures/tables/overall_performance.csv) |
-| Clean and noisy performance across methods | [PNG](figures/images/clean_vs_noisy_macro_f1.png) | [Python](figures/plots/clean_vs_noisy_macro_f1.py) | [Five-fold means and standard deviations](figures/tables/overall_performance.csv) |
+| **Report Fig. 4.3** · Clean and noisy performance across methods | [PNG](figures/images/clean_vs_noisy_macro_f1.png) | [Python](figures/plots/clean_vs_noisy_macro_f1.py) | [Five-fold means and standard deviations](figures/tables/overall_performance.csv) |
 | Gains and losses relative to E2 | [PNG](figures/images/gain_vs_E2_by_noise_condition.png) | [Python](figures/plots/gain_vs_E2_by_noise_condition.py) | [Differences by noise condition](figures/tables/condition_deltas.csv) |
-| Wavelet vs. DAE under medium Gaussian noise | [PNG](figures/images/E4_E5_rmse_vs_macro_f1.png) | [Python](figures/plots/E4_E5_rmse_vs_macro_f1.py) | [Reconstruction RMSE and staging Macro-F1](figures/tables/reconstruction_case.csv) |
+| **Report Fig. 4.2** · Wavelet vs. DAE under medium Gaussian noise | [PNG](figures/images/E4_E5_rmse_vs_macro_f1.png) | [Python](figures/plots/E4_E5_rmse_vs_macro_f1.py) | [Reconstruction RMSE and staging Macro-F1](figures/tables/reconstruction_case.csv) |
 | F1 by sleep stage under noise | [PNG](figures/images/E2_E5_E6_f1_by_sleep_stage.png) | [Python](figures/plots/E2_E5_E6_f1_by_sleep_stage.py) | [Scores for Wake, N1, N2, N3 and REM](figures/tables/stage_f1.csv) |
 
 [Additional PDF and SVG figures](figures/additional/) · [Original fold-level results](results/)
@@ -107,6 +107,9 @@ python demo/serve.py
 Open `http://127.0.0.1:8766/` in a modern browser. Windows users can also double-click `demo/start_demo.bat`. [Demo controls and local setup](demo/README.md)
 
 ## Reproduction
+
+- **The [archived scores](results/) are enough to rebuild the comparison tables and five of the six figures**, including report Figs. 4.2 and 4.3.
+- **Redrawing the EEG waveform in report Fig. 4.1 requires the preprocessed recording `SC4021E0.npz`.** To reproduce the original predictions across all test folds, use the preprocessed test EEG and the trained checkpoints for the corresponding method and fold.
 
 Use the individual guides in [Experimental Design](#experimental-design) to run E1–E6. The shared setup and figure commands are below.
 
