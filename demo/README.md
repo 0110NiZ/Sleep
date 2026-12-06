@@ -38,7 +38,7 @@ host, with `index.html` at the site's root.
 
 Startup selects `Fold 2 · SC4162E0.npz:868 · N2`, `Gaussian · High`, view `0–5 s`.
 For the two presentation examples, use **5–10 s**, then compare Gaussian High
-and Drift High on the same sample. [One-page Chinese guide](Quick-start-ZH.docx).
+and Drift High on the same sample.
 Predictions always use **all 3,000 samples (30 seconds at 100 Hz)**, not the crop.
 
 ## E1–E6 mapping
