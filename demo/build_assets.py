@@ -116,8 +116,8 @@ for fold in range(5):
                 converted.append(sessions['augmented'].run(None,{'eeg':noisy})[0][0])
                 assert [v.argmax() for v in ref]==[v.argmax() for v in converted],(sid,condition['name'])
                 checks.append({'sample':key,'condition':condition['name'],'predictions':[int(v.argmax()) for v in ref], 'max_logit_difference':float(max(np.max(np.abs(a-b)) for a,b in zip(ref,converted))), 'dae_max_difference':float(np.max(np.abs(dae-outdae)))})
-            sample['e3_parameter']=f'{a} · {lo}–{hi} Hz · 4阶'
-            sample['e4_parameter']=f"{candidate['id']} · {candidate['wavelet']} · 阈值 {candidate['scale']}"
+            sample['e3_parameter']=f'{a} · {lo}–{hi} Hz · 4th order'
+            sample['e4_parameter']=f"{candidate['id']} · {candidate['wavelet']} · threshold {candidate['scale']}"
             manifest['samples'].append(sample)
     print(f'PASS fold {fold+1}: 3 models exported and 100 sample/condition comparisons',flush=True)
 dump(DIST/'manifest.json',manifest)

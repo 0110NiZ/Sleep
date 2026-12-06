@@ -38,8 +38,8 @@
         "Burst_Medium": "data/s000-Burst_Medium.bin",
         "Burst_High": "data/s000-Burst_High.bin"
       },
-      "e3_parameter": "A · 0.3–35 Hz · 4阶",
-      "e4_parameter": "W3 · sym8 · 阈值 0.5"
+      "e3_parameter": "A · 0.3–35 Hz · 4th order",
+      "e4_parameter": "W3 · sym8 · threshold 0.5"
     },
     {
       "key": "s001",
@@ -60,8 +60,8 @@
         "Burst_Medium": "data/s001-Burst_Medium.bin",
         "Burst_High": "data/s001-Burst_High.bin"
       },
-      "e3_parameter": "A · 0.3–35 Hz · 4阶",
-      "e4_parameter": "W3 · sym8 · 阈值 0.5"
+      "e3_parameter": "A · 0.3–35 Hz · 4th order",
+      "e4_parameter": "W3 · sym8 · threshold 0.5"
     },
     {
       "key": "s002",
@@ -82,8 +82,8 @@
         "Burst_Medium": "data/s002-Burst_Medium.bin",
         "Burst_High": "data/s002-Burst_High.bin"
       },
-      "e3_parameter": "A · 0.3–35 Hz · 4阶",
-      "e4_parameter": "W3 · sym8 · 阈值 0.5"
+      "e3_parameter": "A · 0.3–35 Hz · 4th order",
+      "e4_parameter": "W3 · sym8 · threshold 0.5"
     },
     {
       "key": "s003",
@@ -104,8 +104,8 @@
         "Burst_Medium": "data/s003-Burst_Medium.bin",
         "Burst_High": "data/s003-Burst_High.bin"
       },
-      "e3_parameter": "A · 0.3–35 Hz · 4阶",
-      "e4_parameter": "W3 · sym8 · 阈值 0.5"
+      "e3_parameter": "A · 0.3–35 Hz · 4th order",
+      "e4_parameter": "W3 · sym8 · threshold 0.5"
     },
     {
       "key": "s004",
@@ -126,8 +126,8 @@
         "Burst_Medium": "data/s004-Burst_Medium.bin",
         "Burst_High": "data/s004-Burst_High.bin"
       },
-      "e3_parameter": "A · 0.3–35 Hz · 4阶",
-      "e4_parameter": "W3 · sym8 · 阈值 0.5"
+      "e3_parameter": "A · 0.3–35 Hz · 4th order",
+      "e4_parameter": "W3 · sym8 · threshold 0.5"
     },
     {
       "key": "s005",
@@ -148,8 +148,8 @@
         "Burst_Medium": "data/s005-Burst_Medium.bin",
         "Burst_High": "data/s005-Burst_High.bin"
       },
-      "e3_parameter": "A · 0.3–35 Hz · 4阶",
-      "e4_parameter": "W3 · sym8 · 阈值 0.5"
+      "e3_parameter": "A · 0.3–35 Hz · 4th order",
+      "e4_parameter": "W3 · sym8 · threshold 0.5"
     },
     {
       "key": "s006",
@@ -170,8 +170,8 @@
         "Burst_Medium": "data/s006-Burst_Medium.bin",
         "Burst_High": "data/s006-Burst_High.bin"
       },
-      "e3_parameter": "A · 0.3–35 Hz · 4阶",
-      "e4_parameter": "W3 · sym8 · 阈值 0.5"
+      "e3_parameter": "A · 0.3–35 Hz · 4th order",
+      "e4_parameter": "W3 · sym8 · threshold 0.5"
     },
     {
       "key": "s007",
@@ -192,8 +192,8 @@
         "Burst_Medium": "data/s007-Burst_Medium.bin",
         "Burst_High": "data/s007-Burst_High.bin"
       },
-      "e3_parameter": "A · 0.3–35 Hz · 4阶",
-      "e4_parameter": "W3 · sym8 · 阈值 0.5"
+      "e3_parameter": "A · 0.3–35 Hz · 4th order",
+      "e4_parameter": "W3 · sym8 · threshold 0.5"
     },
     {
       "key": "s008",
@@ -214,8 +214,8 @@
         "Burst_Medium": "data/s008-Burst_Medium.bin",
         "Burst_High": "data/s008-Burst_High.bin"
       },
-      "e3_parameter": "A · 0.3–35 Hz · 4阶",
-      "e4_parameter": "W3 · sym8 · 阈值 0.5"
+      "e3_parameter": "A · 0.3–35 Hz · 4th order",
+      "e4_parameter": "W3 · sym8 · threshold 0.5"
     },
     {
       "key": "s009",
@@ -236,8 +236,8 @@
         "Burst_Medium": "data/s009-Burst_Medium.bin",
         "Burst_High": "data/s009-Burst_High.bin"
       },
-      "e3_parameter": "A · 0.3–35 Hz · 4阶",
-      "e4_parameter": "W3 · sym8 · 阈值 0.5"
+      "e3_parameter": "A · 0.3–35 Hz · 4th order",
+      "e4_parameter": "W3 · sym8 · threshold 0.5"
     },
     {
       "key": "s010",
@@ -258,8 +258,8 @@
         "Burst_Medium": "data/s010-Burst_Medium.bin",
         "Burst_High": "data/s010-Burst_High.bin"
       },
-      "e3_parameter": "A · 0.3–35 Hz · 4阶",
-      "e4_parameter": "W3 · sym8 · 阈值 0.5"
+      "e3_parameter": "A · 0.3–35 Hz · 4th order",
+      "e4_parameter": "W3 · sym8 · threshold 0.5"
     },
     {
       "key": "s011",
@@ -280,8 +280,8 @@
         "Burst_Medium": "data/s011-Burst_Medium.bin",
         "Burst_High": "data/s011-Burst_High.bin"
       },
-      "e3_parameter": "A · 0.3–35 Hz · 4阶",
-      "e4_parameter": "W3 · sym8 · 阈值 0.5"
+      "e3_parameter": "A · 0.3–35 Hz · 4th order",
+      "e4_parameter": "W3 · sym8 · threshold 0.5"
     },
     {
       "key": "s012",
@@ -302,8 +302,8 @@
         "Burst_Medium": "data/s012-Burst_Medium.bin",
         "Burst_High": "data/s012-Burst_High.bin"
       },
-      "e3_parameter": "A · 0.3–35 Hz · 4阶",
-      "e4_parameter": "W3 · sym8 · 阈值 0.5"
+      "e3_parameter": "A · 0.3–35 Hz · 4th order",
+      "e4_parameter": "W3 · sym8 · threshold 0.5"
     },
     {
       "key": "s013",
@@ -324,8 +324,8 @@
         "Burst_Medium": "data/s013-Burst_Medium.bin",
         "Burst_High": "data/s013-Burst_High.bin"
       },
-      "e3_parameter": "A · 0.3–35 Hz · 4阶",
-      "e4_parameter": "W3 · sym8 · 阈值 0.5"
+      "e3_parameter": "A · 0.3–35 Hz · 4th order",
+      "e4_parameter": "W3 · sym8 · threshold 0.5"
     },
     {
       "key": "s014",
@@ -346,8 +346,8 @@
         "Burst_Medium": "data/s014-Burst_Medium.bin",
         "Burst_High": "data/s014-Burst_High.bin"
       },
-      "e3_parameter": "A · 0.3–35 Hz · 4阶",
-      "e4_parameter": "W3 · sym8 · 阈值 0.5"
+      "e3_parameter": "A · 0.3–35 Hz · 4th order",
+      "e4_parameter": "W3 · sym8 · threshold 0.5"
     },
     {
       "key": "s015",
@@ -368,8 +368,8 @@
         "Burst_Medium": "data/s015-Burst_Medium.bin",
         "Burst_High": "data/s015-Burst_High.bin"
       },
-      "e3_parameter": "A · 0.3–35 Hz · 4阶",
-      "e4_parameter": "W3 · sym8 · 阈值 0.5"
+      "e3_parameter": "A · 0.3–35 Hz · 4th order",
+      "e4_parameter": "W3 · sym8 · threshold 0.5"
     },
     {
       "key": "s016",
@@ -390,8 +390,8 @@
         "Burst_Medium": "data/s016-Burst_Medium.bin",
         "Burst_High": "data/s016-Burst_High.bin"
       },
-      "e3_parameter": "A · 0.3–35 Hz · 4阶",
-      "e4_parameter": "W3 · sym8 · 阈值 0.5"
+      "e3_parameter": "A · 0.3–35 Hz · 4th order",
+      "e4_parameter": "W3 · sym8 · threshold 0.5"
     },
     {
       "key": "s017",
@@ -412,8 +412,8 @@
         "Burst_Medium": "data/s017-Burst_Medium.bin",
         "Burst_High": "data/s017-Burst_High.bin"
       },
-      "e3_parameter": "A · 0.3–35 Hz · 4阶",
-      "e4_parameter": "W3 · sym8 · 阈值 0.5"
+      "e3_parameter": "A · 0.3–35 Hz · 4th order",
+      "e4_parameter": "W3 · sym8 · threshold 0.5"
     },
     {
       "key": "s018",
@@ -434,8 +434,8 @@
         "Burst_Medium": "data/s018-Burst_Medium.bin",
         "Burst_High": "data/s018-Burst_High.bin"
       },
-      "e3_parameter": "A · 0.3–35 Hz · 4阶",
-      "e4_parameter": "W3 · sym8 · 阈值 0.5"
+      "e3_parameter": "A · 0.3–35 Hz · 4th order",
+      "e4_parameter": "W3 · sym8 · threshold 0.5"
     },
     {
       "key": "s019",
@@ -456,8 +456,8 @@
         "Burst_Medium": "data/s019-Burst_Medium.bin",
         "Burst_High": "data/s019-Burst_High.bin"
       },
-      "e3_parameter": "A · 0.3–35 Hz · 4阶",
-      "e4_parameter": "W3 · sym8 · 阈值 0.5"
+      "e3_parameter": "A · 0.3–35 Hz · 4th order",
+      "e4_parameter": "W3 · sym8 · threshold 0.5"
     },
     {
       "key": "s020",
@@ -478,8 +478,8 @@
         "Burst_Medium": "data/s020-Burst_Medium.bin",
         "Burst_High": "data/s020-Burst_High.bin"
       },
-      "e3_parameter": "A · 0.3–35 Hz · 4阶",
-      "e4_parameter": "W3 · sym8 · 阈值 0.5"
+      "e3_parameter": "A · 0.3–35 Hz · 4th order",
+      "e4_parameter": "W3 · sym8 · threshold 0.5"
     },
     {
       "key": "s021",
@@ -500,8 +500,8 @@
         "Burst_Medium": "data/s021-Burst_Medium.bin",
         "Burst_High": "data/s021-Burst_High.bin"
       },
-      "e3_parameter": "A · 0.3–35 Hz · 4阶",
-      "e4_parameter": "W3 · sym8 · 阈值 0.5"
+      "e3_parameter": "A · 0.3–35 Hz · 4th order",
+      "e4_parameter": "W3 · sym8 · threshold 0.5"
     },
     {
       "key": "s022",
@@ -522,8 +522,8 @@
         "Burst_Medium": "data/s022-Burst_Medium.bin",
         "Burst_High": "data/s022-Burst_High.bin"
       },
-      "e3_parameter": "A · 0.3–35 Hz · 4阶",
-      "e4_parameter": "W3 · sym8 · 阈值 0.5"
+      "e3_parameter": "A · 0.3–35 Hz · 4th order",
+      "e4_parameter": "W3 · sym8 · threshold 0.5"
     },
     {
       "key": "s023",
@@ -544,8 +544,8 @@
         "Burst_Medium": "data/s023-Burst_Medium.bin",
         "Burst_High": "data/s023-Burst_High.bin"
       },
-      "e3_parameter": "A · 0.3–35 Hz · 4阶",
-      "e4_parameter": "W3 · sym8 · 阈值 0.5"
+      "e3_parameter": "A · 0.3–35 Hz · 4th order",
+      "e4_parameter": "W3 · sym8 · threshold 0.5"
     },
     {
       "key": "s024",
@@ -566,8 +566,8 @@
         "Burst_Medium": "data/s024-Burst_Medium.bin",
         "Burst_High": "data/s024-Burst_High.bin"
       },
-      "e3_parameter": "A · 0.3–35 Hz · 4阶",
-      "e4_parameter": "W3 · sym8 · 阈值 0.5"
+      "e3_parameter": "A · 0.3–35 Hz · 4th order",
+      "e4_parameter": "W3 · sym8 · threshold 0.5"
     },
     {
       "key": "s025",
@@ -588,8 +588,8 @@
         "Burst_Medium": "data/s025-Burst_Medium.bin",
         "Burst_High": "data/s025-Burst_High.bin"
       },
-      "e3_parameter": "A · 0.3–35 Hz · 4阶",
-      "e4_parameter": "W3 · sym8 · 阈值 0.5"
+      "e3_parameter": "A · 0.3–35 Hz · 4th order",
+      "e4_parameter": "W3 · sym8 · threshold 0.5"
     },
     {
       "key": "s026",
@@ -610,8 +610,8 @@
         "Burst_Medium": "data/s026-Burst_Medium.bin",
         "Burst_High": "data/s026-Burst_High.bin"
       },
-      "e3_parameter": "A · 0.3–35 Hz · 4阶",
-      "e4_parameter": "W3 · sym8 · 阈值 0.5"
+      "e3_parameter": "A · 0.3–35 Hz · 4th order",
+      "e4_parameter": "W3 · sym8 · threshold 0.5"
     },
     {
       "key": "s027",
@@ -632,8 +632,8 @@
         "Burst_Medium": "data/s027-Burst_Medium.bin",
         "Burst_High": "data/s027-Burst_High.bin"
       },
-      "e3_parameter": "A · 0.3–35 Hz · 4阶",
-      "e4_parameter": "W3 · sym8 · 阈值 0.5"
+      "e3_parameter": "A · 0.3–35 Hz · 4th order",
+      "e4_parameter": "W3 · sym8 · threshold 0.5"
     },
     {
       "key": "s028",
@@ -654,8 +654,8 @@
         "Burst_Medium": "data/s028-Burst_Medium.bin",
         "Burst_High": "data/s028-Burst_High.bin"
       },
-      "e3_parameter": "A · 0.3–35 Hz · 4阶",
-      "e4_parameter": "W3 · sym8 · 阈值 0.5"
+      "e3_parameter": "A · 0.3–35 Hz · 4th order",
+      "e4_parameter": "W3 · sym8 · threshold 0.5"
     },
     {
       "key": "s029",
@@ -676,8 +676,8 @@
         "Burst_Medium": "data/s029-Burst_Medium.bin",
         "Burst_High": "data/s029-Burst_High.bin"
       },
-      "e3_parameter": "A · 0.3–35 Hz · 4阶",
-      "e4_parameter": "W3 · sym8 · 阈值 0.5"
+      "e3_parameter": "A · 0.3–35 Hz · 4th order",
+      "e4_parameter": "W3 · sym8 · threshold 0.5"
     },
     {
       "key": "s030",
@@ -698,8 +698,8 @@
         "Burst_Medium": "data/s030-Burst_Medium.bin",
         "Burst_High": "data/s030-Burst_High.bin"
       },
-      "e3_parameter": "A · 0.3–35 Hz · 4阶",
-      "e4_parameter": "W1 · db4 · 阈值 0.5"
+      "e3_parameter": "A · 0.3–35 Hz · 4th order",
+      "e4_parameter": "W1 · db4 · threshold 0.5"
     },
     {
       "key": "s031",
@@ -720,8 +720,8 @@
         "Burst_Medium": "data/s031-Burst_Medium.bin",
         "Burst_High": "data/s031-Burst_High.bin"
       },
-      "e3_parameter": "A · 0.3–35 Hz · 4阶",
-      "e4_parameter": "W1 · db4 · 阈值 0.5"
+      "e3_parameter": "A · 0.3–35 Hz · 4th order",
+      "e4_parameter": "W1 · db4 · threshold 0.5"
     },
     {
       "key": "s032",
@@ -742,8 +742,8 @@
         "Burst_Medium": "data/s032-Burst_Medium.bin",
         "Burst_High": "data/s032-Burst_High.bin"
       },
-      "e3_parameter": "A · 0.3–35 Hz · 4阶",
-      "e4_parameter": "W1 · db4 · 阈值 0.5"
+      "e3_parameter": "A · 0.3–35 Hz · 4th order",
+      "e4_parameter": "W1 · db4 · threshold 0.5"
     },
     {
       "key": "s033",
@@ -764,8 +764,8 @@
         "Burst_Medium": "data/s033-Burst_Medium.bin",
         "Burst_High": "data/s033-Burst_High.bin"
       },
-      "e3_parameter": "A · 0.3–35 Hz · 4阶",
-      "e4_parameter": "W1 · db4 · 阈值 0.5"
+      "e3_parameter": "A · 0.3–35 Hz · 4th order",
+      "e4_parameter": "W1 · db4 · threshold 0.5"
     },
     {
       "key": "s034",
@@ -786,8 +786,8 @@
         "Burst_Medium": "data/s034-Burst_Medium.bin",
         "Burst_High": "data/s034-Burst_High.bin"
       },
-      "e3_parameter": "A · 0.3–35 Hz · 4阶",
-      "e4_parameter": "W1 · db4 · 阈值 0.5"
+      "e3_parameter": "A · 0.3–35 Hz · 4th order",
+      "e4_parameter": "W1 · db4 · threshold 0.5"
     },
     {
       "key": "s035",
@@ -808,8 +808,8 @@
         "Burst_Medium": "data/s035-Burst_Medium.bin",
         "Burst_High": "data/s035-Burst_High.bin"
       },
-      "e3_parameter": "A · 0.3–35 Hz · 4阶",
-      "e4_parameter": "W1 · db4 · 阈值 0.5"
+      "e3_parameter": "A · 0.3–35 Hz · 4th order",
+      "e4_parameter": "W1 · db4 · threshold 0.5"
     },
     {
       "key": "s036",
@@ -830,8 +830,8 @@
         "Burst_Medium": "data/s036-Burst_Medium.bin",
         "Burst_High": "data/s036-Burst_High.bin"
       },
-      "e3_parameter": "A · 0.3–35 Hz · 4阶",
-      "e4_parameter": "W1 · db4 · 阈值 0.5"
+      "e3_parameter": "A · 0.3–35 Hz · 4th order",
+      "e4_parameter": "W1 · db4 · threshold 0.5"
     },
     {
       "key": "s037",
@@ -852,8 +852,8 @@
         "Burst_Medium": "data/s037-Burst_Medium.bin",
         "Burst_High": "data/s037-Burst_High.bin"
       },
-      "e3_parameter": "A · 0.3–35 Hz · 4阶",
-      "e4_parameter": "W1 · db4 · 阈值 0.5"
+      "e3_parameter": "A · 0.3–35 Hz · 4th order",
+      "e4_parameter": "W1 · db4 · threshold 0.5"
     },
     {
       "key": "s038",
@@ -874,8 +874,8 @@
         "Burst_Medium": "data/s038-Burst_Medium.bin",
         "Burst_High": "data/s038-Burst_High.bin"
       },
-      "e3_parameter": "A · 0.3–35 Hz · 4阶",
-      "e4_parameter": "W1 · db4 · 阈值 0.5"
+      "e3_parameter": "A · 0.3–35 Hz · 4th order",
+      "e4_parameter": "W1 · db4 · threshold 0.5"
     },
     {
       "key": "s039",
@@ -896,8 +896,8 @@
         "Burst_Medium": "data/s039-Burst_Medium.bin",
         "Burst_High": "data/s039-Burst_High.bin"
       },
-      "e3_parameter": "A · 0.3–35 Hz · 4阶",
-      "e4_parameter": "W1 · db4 · 阈值 0.5"
+      "e3_parameter": "A · 0.3–35 Hz · 4th order",
+      "e4_parameter": "W1 · db4 · threshold 0.5"
     },
     {
       "key": "s040",
@@ -918,8 +918,8 @@
         "Burst_Medium": "data/s040-Burst_Medium.bin",
         "Burst_High": "data/s040-Burst_High.bin"
       },
-      "e3_parameter": "B · 0.5–30 Hz · 4阶",
-      "e4_parameter": "W1 · db4 · 阈值 0.5"
+      "e3_parameter": "B · 0.5–30 Hz · 4th order",
+      "e4_parameter": "W1 · db4 · threshold 0.5"
     },
     {
       "key": "s041",
@@ -940,8 +940,8 @@
         "Burst_Medium": "data/s041-Burst_Medium.bin",
         "Burst_High": "data/s041-Burst_High.bin"
       },
-      "e3_parameter": "B · 0.5–30 Hz · 4阶",
-      "e4_parameter": "W1 · db4 · 阈值 0.5"
+      "e3_parameter": "B · 0.5–30 Hz · 4th order",
+      "e4_parameter": "W1 · db4 · threshold 0.5"
     },
     {
       "key": "s042",
@@ -962,8 +962,8 @@
         "Burst_Medium": "data/s042-Burst_Medium.bin",
         "Burst_High": "data/s042-Burst_High.bin"
       },
-      "e3_parameter": "B · 0.5–30 Hz · 4阶",
-      "e4_parameter": "W1 · db4 · 阈值 0.5"
+      "e3_parameter": "B · 0.5–30 Hz · 4th order",
+      "e4_parameter": "W1 · db4 · threshold 0.5"
     },
     {
       "key": "s043",
@@ -984,8 +984,8 @@
         "Burst_Medium": "data/s043-Burst_Medium.bin",
         "Burst_High": "data/s043-Burst_High.bin"
       },
-      "e3_parameter": "B · 0.5–30 Hz · 4阶",
-      "e4_parameter": "W1 · db4 · 阈值 0.5"
+      "e3_parameter": "B · 0.5–30 Hz · 4th order",
+      "e4_parameter": "W1 · db4 · threshold 0.5"
     },
     {
       "key": "s044",
@@ -1006,8 +1006,8 @@
         "Burst_Medium": "data/s044-Burst_Medium.bin",
         "Burst_High": "data/s044-Burst_High.bin"
       },
-      "e3_parameter": "B · 0.5–30 Hz · 4阶",
-      "e4_parameter": "W1 · db4 · 阈值 0.5"
+      "e3_parameter": "B · 0.5–30 Hz · 4th order",
+      "e4_parameter": "W1 · db4 · threshold 0.5"
     },
     {
       "key": "s045",
@@ -1028,8 +1028,8 @@
         "Burst_Medium": "data/s045-Burst_Medium.bin",
         "Burst_High": "data/s045-Burst_High.bin"
       },
-      "e3_parameter": "B · 0.5–30 Hz · 4阶",
-      "e4_parameter": "W1 · db4 · 阈值 0.5"
+      "e3_parameter": "B · 0.5–30 Hz · 4th order",
+      "e4_parameter": "W1 · db4 · threshold 0.5"
     },
     {
       "key": "s046",
@@ -1050,8 +1050,8 @@
         "Burst_Medium": "data/s046-Burst_Medium.bin",
         "Burst_High": "data/s046-Burst_High.bin"
       },
-      "e3_parameter": "B · 0.5–30 Hz · 4阶",
-      "e4_parameter": "W1 · db4 · 阈值 0.5"
+      "e3_parameter": "B · 0.5–30 Hz · 4th order",
+      "e4_parameter": "W1 · db4 · threshold 0.5"
     },
     {
       "key": "s047",
@@ -1072,8 +1072,8 @@
         "Burst_Medium": "data/s047-Burst_Medium.bin",
         "Burst_High": "data/s047-Burst_High.bin"
       },
-      "e3_parameter": "B · 0.5–30 Hz · 4阶",
-      "e4_parameter": "W1 · db4 · 阈值 0.5"
+      "e3_parameter": "B · 0.5–30 Hz · 4th order",
+      "e4_parameter": "W1 · db4 · threshold 0.5"
     },
     {
       "key": "s048",
@@ -1094,8 +1094,8 @@
         "Burst_Medium": "data/s048-Burst_Medium.bin",
         "Burst_High": "data/s048-Burst_High.bin"
       },
-      "e3_parameter": "B · 0.5–30 Hz · 4阶",
-      "e4_parameter": "W1 · db4 · 阈值 0.5"
+      "e3_parameter": "B · 0.5–30 Hz · 4th order",
+      "e4_parameter": "W1 · db4 · threshold 0.5"
     },
     {
       "key": "s049",
@@ -1116,8 +1116,8 @@
         "Burst_Medium": "data/s049-Burst_Medium.bin",
         "Burst_High": "data/s049-Burst_High.bin"
       },
-      "e3_parameter": "B · 0.5–30 Hz · 4阶",
-      "e4_parameter": "W1 · db4 · 阈值 0.5"
+      "e3_parameter": "B · 0.5–30 Hz · 4th order",
+      "e4_parameter": "W1 · db4 · threshold 0.5"
     }
   ],
   "models": {

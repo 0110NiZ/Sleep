@@ -30,8 +30,8 @@ async function inferSample(meta,key,condition,progress=()=>{}){
   async function result(key,title,signal,model,parameter,extra=0){const start=performance.now();const output=await model.run({eeg:tensor(signal)});const probs=probabilities(output.output.data),pred=probs.indexOf(Math.max(...probs));rows.push({key,title,prediction:meta.labels[pred],correct:meta.labels[pred]===sample.truth,probabilities:probs,ms:performance.now()-start+extra,rmse:Math.sqrt(signal.reduce((s,v,i)=>s+(v-clean[i])**2,0)/3000),wave:Array.from(signal),parameter});}
   await result('E1','Clean baseline',clean,baseline,'Original classifier');
   await result('E2','Noisy baseline',noisy,baseline,'Original classifier');
-  await result('E3','Band-pass filter',bp,baseline,sample.e3_parameter.replace('4阶','4th order'));
-  await result('E4','Wavelet denoising',wave,baseline,sample.e4_parameter.replace('阈值','threshold'));
+  await result('E3','Band-pass filter',bp,baseline,sample.e3_parameter);
+  await result('E4','Wavelet denoising',wave,baseline,sample.e4_parameter);
   const start=performance.now();const reconstructed=await dae.run({eeg:tensor(noisy)});const elapsed=performance.now()-start;
   await result('E5','Denoising autoencoder',new Float32Array(reconstructed.output.data),baseline,'DAE + original classifier',elapsed);
   await result('E6','Noise-augmented model',noisy,augmented,'Noise-trained classifier');

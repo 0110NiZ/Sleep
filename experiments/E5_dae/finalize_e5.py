@@ -109,25 +109,67 @@ for ax,n in zip(axs.flat,conditions):
     for i in range(5):
         for j in range(5):ax.text(j,i,f'{100*norm[i,j]:.0f}',ha='center',va='center',fontsize=7,color='white' if norm[i,j]>.5 else 'black')
 fig1.suptitle('Pooled confusion matrices: row percentages (true rows, predicted columns)');fig1.tight_layout();fig1.savefig(fig/'pooled_confusion_matrices.png',dpi=180);plt.close(fig1)
-clean=next(r for r in summary if r['condition']=='Clean')
-lines=['# E5 DAE 实验结果与交接','',
-f"九噪声 Test Macro-F1：**{np.mean(nv):.2f}% ± {np.std(nv,ddof=1):.2f}%**（五折均值 ± 样本标准差）。相对 E2 提高 **{np.mean(nv)-58.14146253053502:.2f} 个百分点**，相对 E4 提高 **{np.mean(nv)-62.930486337362495:.2f} 个百分点**。",
-f"Clean Macro-F1：**{float(clean['mean_macro_f1_pct']):.2f}% ± {float(clean['sd_macro_f1_pct']):.2f}%**，相对 E2 降低 **{75.08227730767501-float(clean['mean_macro_f1_pct']):.2f} 个百分点**。",'',
-'## 协议与核验','',
-'五折受试者划分、Noise v2、样本 ID、E1 权重保持一致。E2 的 423,080 条预测复现差异为零。训练只使用当前折训练片段及对应 Clean 参考；验证十条件等权平均 Macro-F1 选模。所有五折选模冻结后进行 CPU 测试。没有用测试结果调整配置。',
-'独立核验通过：50 个预测文件、423,080 条样本 ID/真实标签、分类指标、混淆矩阵、选模记录和 checkpoint 哈希。NPZ 文件哈希不同于 E4 重新打包文件，不能声称文件逐字节相同；基线预测复现已单独核验。','',
-'## 五折结果','', '| 折 | 训练轮数 | 选中轮次 | Clean F1 (%) | 九噪声 F1 (%) |','|---|---:|---:|---:|---:|']
-for r in foldrows:lines.append(f"| {r['fold']} | {r['epochs_run']} | {r['selected_epoch']} | {r['clean_macro_f1_pct']:.2f} | {r['noisy_macro_f1_pct']:.2f} |")
-lines+=['','## 分条件比较','','| 条件 | E2 F1 (%) | E4 F1 (%) | E5 F1 (%) | E5 − E2 (pp) |','|---|---:|---:|---:|---:|']
-for r in comparison:lines.append(f"| {r['condition']} | {r['e2']:.2f} | {r['e4']:.2f} | {r['e5']:.2f} ± {r['e5_sd']:.2f} | {r['delta_e5_e2']:+.2f} |")
-lines+=['','## 解释与限制','',
-'DAE 的平均优势主要来自中、强漂移和中、强高斯噪声。其高斯噪声表现仍低于 E4，小波与 DAE 的优势条件不同。Clean、低高斯以及低/中 Burst 存在下降，不能概括为所有条件均改善。',
-'第1、3折在第7轮提前停止，均选择第1轮；其他折运行30轮。强高斯条件跨折标准差很大（约26.15个百分点），模型学习效果不均匀。这是预先固定的提前停止规则产生的结果，不据测试表现重训或换参。单随机种子、有限训练预算和模拟噪声限制应在报告中说明，不声称统计显著性。',
-'RMSE/SNR以预处理Clean EEG为参考，不代表绝对无伪迹。低高斯条件平均SNR improvement为负；即使重建改善，分类也不一定同步改善。SNR improvement按每折所有采样点的误差能量计算，再对五折取平均。',
-f"训练加每轮验证总计约 {sum(s['training_and_validation_seconds'] for s in sels)/3600:.2f} 小时。CPU去噪加分类平均约 {np.mean([float(r['mean_denoise_and_inference_ms_per_epoch']) for r in summary]):.3f} ms/epoch，预热后测量，不含加噪、磁盘读取或GPU训练；跨机器不能直接比较耗时。",'',
-'## 文件交接','',
-'小文件及图表：`results/E5_dae/`。完整结果、五折 `best.pth` / `latest.pth`、50个逐样本预测 NPZ：`results/local/e5_dae/`，通过组内共享存储交接。GitHub不自动上传权重或预测大文件。',
-'实现：`experiments/E5_dae/dae_model.py`、`experiments/E5_dae/run_e5_dae.py`；配置：`configs/e5_dae.json`；运行说明：`docs/E5_dae.md`；代码分支：`E5-dae`，实验实现提交 `887ff31`。','',
-'E6可以独立使用同一Clean数据、划分、Noise v2和评价协议，不需要DAE的输出作为训练输入。此次未启动E6。']
-(HAND/'E5_RESULT_REPORT.md').write_text('\n'.join(lines)+'\n',encoding='utf-8')
+clean = next(row for row in comparison if row['condition'] == 'Clean')
+noisy_reference = e2['Nine-noise average']
+e2_noisy_mean = float(noisy_reference['e2_mean'])
+e4_noisy_mean = float(noisy_reference['e4_mean'])
+noisy_mean = np.mean(nv)
+noisy_sd = np.std(nv, ddof=1)
+
+lines = [
+    '# E5 Denoising Autoencoder Results',
+    '',
+    f'Across nine simulated noise conditions, the DAE reached **{noisy_mean:.2f}% mean test Macro-F1**. '
+    f'The differences were {noisy_mean - e2_noisy_mean:+.2f} percentage points relative to the E2 baseline '
+    f'and {noisy_mean - e4_noisy_mean:+.2f} relative to E4 wavelet denoising. '
+    f"On clean EEG, E5 scored **{clean['e5']:.2f}%** ({clean['delta_e5_e2']:+.2f} points relative to E2).",
+    '',
+    '## Results by noise condition',
+    '',
+    'Scores are five-fold mean Macro-F1 (%). The E5 column also shows the sample standard deviation. '
+    'Differences are calculated before rounding and reported in percentage points (pp).',
+    '',
+    '| Condition | E2 baseline | E4 wavelet | E5 DAE | E5 minus E2 (pp) |',
+    '|---|---:|---:|---:|---:|',
+]
+for row in comparison:
+    lines.append(
+        f"| {row['condition']} | {row['e2']:.2f} | {row['e4']:.2f} | "
+        f"{row['e5']:.2f} ± {row['e5_sd']:.2f} | {row['delta_e5_e2']:+.2f} |"
+    )
+lines.append(
+    f'| Nine-noise average | {e2_noisy_mean:.2f} | {e4_noisy_mean:.2f} | '
+    f'{noisy_mean:.2f} ± {noisy_sd:.2f} | {noisy_mean - e2_noisy_mean:+.2f} |'
+)
+medium_gaussian = next(row for row in summary if row['condition'] == 'Gaussian_Medium')
+low_gaussian = next(row for row in summary if row['condition'] == 'Gaussian_Low')
+lines.extend([
+    '',
+    f"Under medium Gaussian noise, the DAE had a mean reconstruction RMSE of "
+    f"{float(medium_gaussian['mean_rmse_denoised_uv']):.2f} µV and a sleep-staging Macro-F1 of "
+    f"{float(medium_gaussian['mean_macro_f1_pct']):.2f}%. Under low Gaussian noise, the mean change "
+    f"in signal-to-noise ratio was {float(low_gaussian['mean_snr_improvement_db']):+.2f} dB.",
+    '',
+    '## Results by fold',
+    '',
+    'The noisy score gives each of the nine noise conditions equal weight within a fold. '
+    'The selected epoch is the checkpoint chosen on validation data.',
+    '',
+    '| Fold | Training epochs | Selected epoch | Clean Macro-F1 (%) | Mean noisy Macro-F1 (%) |',
+    '|---|---:|---:|---:|---:|',
+])
+for row in foldrows:
+    lines.append(
+        f"| {row['fold']} | {row['epochs_run']} | {row['selected_epoch']} | "
+        f"{row['clean_macro_f1_pct']:.2f} | {row['noisy_macro_f1_pct']:.2f} |"
+    )
+training_hours = sum(selection['training_and_validation_seconds'] for selection in sels) / 3600
+mean_latency = np.mean([float(row['mean_denoise_and_inference_ms_per_epoch']) for row in summary])
+lines.extend([
+    '',
+    f'Training and validation across all five folds took {training_hours:.2f} hours. CPU denoising '
+    f'and classification averaged {mean_latency:.3f} ms per 30-second EEG segment after warm-up, '
+    'excluding noise generation and disk reads.',
+])
+(HAND / 'E5_RESULT_REPORT.md').write_text('\n'.join(lines) + '\n', encoding='utf-8')
 print(json.dumps(dict(audit='passed',samples=total,overall=overall,folds=foldrows,handoff=str(HAND)),ensure_ascii=False))
