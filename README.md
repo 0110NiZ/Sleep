@@ -79,7 +79,7 @@ Each cell shows how many percentage points a method gained or lost compared with
 
 | Figure | Image | Plotting code | Source data |
 |---|---|---|---|
-| **Report Fig. 4.1** · One EEG segment under three types of noise | [PNG](figures/images/test_eeg_with_noise.png) | [Python](figures/plots/test_eeg_with_noise.py) | [EEG recording](https://physionet.org/content/sleep-edfx/1.0.0/sleep-cassette/SC4021E0-PSG.edf) · [Stage labels](https://physionet.org/content/sleep-edfx/1.0.0/sleep-cassette/SC4021EH-Hypnogram.edf) · [Segment and noise settings](figures/metadata/test_eeg_with_noise.json) |
+| **Report Fig. 4.1** · Three types of noise added to the same N3 segment | [PNG](results/E2_noisy_baseline/figures/eeg_noise_comparison_v2_high.png) | [Python](experiments/support/shared/visualize_noise.py) | [EEG recording](https://physionet.org/files/sleep-edfx/1.0.0/sleep-cassette/SC4001E0-PSG.edf) · [Stage labels](https://physionet.org/files/sleep-edfx/1.0.0/sleep-cassette/SC4001EC-Hypnogram.edf) · [Noise settings](configs/noise_conditions_v2.json) |
 | Effect of noise strength on the baseline | [PNG](figures/images/E2_noise_impact.png) | [Python](figures/plots/E2_noise_impact.py) | [Scores by condition](figures/tables/baseline_noise.csv) · [Clean reference](figures/tables/overall_performance.csv) |
 | **Report Fig. 4.3** · Clean and noisy performance across methods | [PNG](figures/images/clean_vs_noisy_macro_f1.png) | [Python](figures/plots/clean_vs_noisy_macro_f1.py) | [Five-fold means and standard deviations](figures/tables/overall_performance.csv) |
 | Gains and losses relative to E2 | [PNG](figures/images/gain_vs_E2_by_noise_condition.png) | [Python](figures/plots/gain_vs_E2_by_noise_condition.py) | [Differences by noise condition](figures/tables/condition_deltas.csv) |
@@ -119,7 +119,7 @@ Open `http://127.0.0.1:8766/` in a modern browser. Windows users can also double
 ## Reproduction
 
 - **Tables and five figures.** You can rebuild these directly from the [saved scores](results/), including report Figs. 4.2 and 4.3.
-- **EEG waveform and model predictions.** For the waveform in report Fig. 4.1, you’ll need the preprocessed recording `SC4021E0.npz`. To run the models on the full test set, you’ll need the preprocessed EEG and the matching weights for each method and fold.
+- **EEG waveform and model predictions.** Report Fig. 4.1 needs one preprocessed recording, `SC4001E0.npz`. To run the models on the full test set, you’ll need the preprocessed EEG and the matching weights for each method and fold.
 
 To run a particular experiment, open its guide in [Experimental Design](#experimental-design).
 
@@ -157,13 +157,19 @@ python -m pip install -r figures/requirements.txt
 python figures/make_figures.py --out results/local/report-figures
 ```
 
-To draw all six figures, point the script to the folder containing `SC4021E0.npz`. For the waveform example, we used segment 100 (counting from zero) in test fold 0. Its sleep-stage label is N1.
+For **report Fig. 4.1**, place `SC4001E0.npz` in `data/processed/sleep-edf-20/`, or set `SLEEP_DATA_DIR` to the folder containing it. We used epoch index 100 (counting from zero), a 30-second N3 segment. The plot uses the high setting for all three noise types and seed 123. Run the command below from the repository root in Bash.
 
 ```bash
-python figures/make_figures.py --out results/local/report-figures-with-eeg --data-dir data/processed/sleep-edf-20
+python - --file SC4001E0.npz --epoch 100 --level high <<'PY'
+from experiments.support.shared import project_paths, visualize_noise
+
+visualize_noise.DATA_DIR = project_paths.DATA_DIR
+visualize_noise.OUTPUT_DIR = project_paths.RESULT_ROOT / "report-figures" / "images"
+visualize_noise.main()
+PY
 ```
 
-The output contains the PNG images and CSV tables. The six-figure run also saves the waveform’s sample ID and noise settings.
+The figure is saved as `results/local/report-figures/images/eeg_noise_comparison_high.png` with the default paths. The optional `--data-dir` flag on `make_figures.py` draws a [separate N1 example](figures/metadata/test_eeg_with_noise.json) from `SC4021E0.npz`.
 
 ### Build a comparison table from the saved results
 
