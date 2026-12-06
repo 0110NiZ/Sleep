@@ -80,7 +80,7 @@ Each cell shows how many percentage points a method gained or lost compared with
 
 The project includes EEG waveform plots, noise comparisons, filter evaluations, confusion matrices, and classification performance charts.
 
-Plots and the scripts used to generate them are available in the [figures](figures/) directory. The corresponding experiment results are stored in [results](results/).
+Project-wide comparison plots and plotting scripts are available in [figures](figures/). Experiment-specific results and additional visualizations can be found in [results](results/).
 
 
 ## Interactive Demo
@@ -99,10 +99,11 @@ python demo/serve.py
 
 Open `http://127.0.0.1:8766/` in a modern browser. Windows users can also double-click `demo/start_demo.bat`. [Demo controls and local setup](demo/README.md)
 
+
 ## Reproduction
 
-- **Tables and five figures.** You can rebuild these directly from the [saved scores](results/), including report Figs. 4.2 and 4.3.
-- **EEG waveform and model predictions.** Report Fig. 4.1 needs one preprocessed recording, `SC4001E0.npz`. To run the models on the full test set, you’ll need the preprocessed EEG and the matching weights for each method and fold.
+- **Tables and comparison plots.** These can be regenerated from the saved scores in [results](results/).
+- **EEG waveforms and model predictions.** Waveform plots require preprocessed EEG recordings. Running the models on the full test set also requires the matching checkpoints for each method and fold.
 
 To run a particular experiment, open its guide in [Experimental Design](#experimental-design).
 
@@ -120,10 +121,10 @@ python -m pip check
 ```
 
 - **EEG data.** Place the 39 preprocessed `.npz` recordings in `data/processed/sleep-edf-20/`. [Download and preprocessing code](experiments/support/data_prep/) · [Recording checks](docs/checks/)
-- **Model weights.** E2–E5 use the [E1 classifier weights](runs/clean_baseline_5fold/). The experiment guides use `Sleep_Baseline_5fold/`, with the checkpoint and matching config in each fold's folder. The five E5 autoencoders are saved as `best.pth` in `fold0` through `fold4` under [E5 results](results/E5_dae/).
+- **Model weights.** E2–E5 use the [E1 classifier weights](runs/clean_baseline_5fold/). Some experiment guides refer to `Sleep_Baseline_5fold/`; use the checkpoint and matching config from the corresponding fold in the linked directory. The five E5 autoencoders are saved as `best.pth` in `fold0` through `fold4` under [E5 results](results/E5_dae/).
 - **Files we share separately.** The full processed EEG and full prediction bundles can be obtained from the group. The five E6 checkpoints are available in the [E6 weights release](https://github.com/0110NiZ/Sleep/releases/tag/e6-weights-v1). Fold-level scores and comparison tables are already in this repository.
 
-If you downloaded a ZIP and are running E5’s baseline verification, point it to the archived E2 predictions:
+If you downloaded a ZIP and are running E5's baseline verification, point it to the archived E2 predictions:
 
 ```bash
 export E2_REFERENCE_CSV=results/E2_noisy_baseline/predictions_with_ids.csv
@@ -131,32 +132,16 @@ export E2_REFERENCE_CSV=results/E2_noisy_baseline/predictions_with_ids.csv
 
 The E5 verification records refer to the former `E3-bandpass` branch. Its [original E2 predictions at commit `c2547fb`](https://github.com/0110NiZ/Sleep/blob/c2547fb140e44f608d98067f34ba36536379612b/result/e2_v2/predictions_with_ids.csv) are still available.
 
-### Recreate the figures
+### Generate plots
 
-From the repository root, use Python 3.10 and choose a new output folder. These commands draw the five charts that use the saved scores.
+From the repository root, use Python 3.10 to regenerate comparison plots from the saved results:
 
 ```bash
 python -m pip install -r figures/requirements.txt
-python figures/make_figures.py --out results/local/report-figures
+python figures/make_figures.py --out results/local/plots
 ```
 
-For **report Fig. 4.1**, place `SC4001E0.npz` in `data/processed/sleep-edf-20/`, or set `SLEEP_DATA_DIR` to the folder containing it. We used epoch index 100 (counting from zero), a 30-second N3 segment. The plot uses the high setting for all three noise types and seed 123. Run the command below from the repository root in Bash.
-
-```bash
-python - --file SC4001E0.npz --epoch 100 --level high <<'PY'
-from experiments.support.shared import project_paths, visualize_noise
-
-visualize_noise.DATA_DIR = project_paths.DATA_DIR
-visualize_noise.OUTPUT_DIR = project_paths.RESULT_ROOT / "report-figures" / "images"
-visualize_noise.main()
-PY
-```
-
-The figure is saved as `results/local/report-figures/images/eeg_noise_comparison_high.png` with the default paths. The optional `--data-dir` flag on `make_figures.py` draws a [separate N1 example](figures/metadata/test_eeg_with_noise.json) from `SC4021E0.npz`.
-
-For slides 6–7, the presentation CSV rounds the E5 and E6 standard deviations to two decimals. Use `--repo .` with the plotting script to calculate them from the fold results.
-
-For slide 10, pass the folder of 50 original E6 prediction files with `--e6-dir`. The script also reads the [E2 test records](results/E2_noisy_baseline/e2_details.json) and [E5 fold results](results/E5_dae/). [Prediction checks](figures/metadata/stage_f1_prediction_check.json) · [Input hashes](figures/metadata/stage_f1_reference_sources.json)
+Additional EEG waveform plots can be generated using the [noise visualization script](experiments/support/shared/visualize_noise.py) with preprocessed EEG data.
 
 ### Build a comparison table from the saved results
 
@@ -167,6 +152,7 @@ python experiments/support/comparison/summarize_all_experiments.py --e3 results/
 ```
 
 For E3, the table uses the passband selected for each fold from its validation scores. The clean baseline uses the E1 CPU recheck that matches E2 Clean. [E3 selection record](results/E3_bandpass/comparison/) · [E1 reproduction record](docs/checks/reproduction/e1_comparison.json)
+
 
 ## Team and Acknowledgements
 
